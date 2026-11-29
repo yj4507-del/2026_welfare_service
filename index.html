@@ -2245,13 +2245,59 @@ function incomeText(s) {
   return s.income.includes("all") ? `소득 무관 (${t.join(", ")} 우대·차등)` : t.join(" / ");
 }
 
+// 기관명 → 공식 홈페이지 (여기에 한 줄씩 추가하면 문의처의 기관명이 링크가 됩니다)
+const ORG_LINKS = {
+  "한국장학재단": "https://www.kosaf.go.kr",
+  "국민건강보험공단": "https://www.nhis.or.kr",
+  "국민연금공단": "https://www.nps.or.kr",
+  "한국장애인고용공단": "https://www.kead.or.kr",
+  "한국장애인개발원": "https://www.koddi.or.kr",
+  "대한법률구조공단": "https://www.klac.or.kr",
+  "국립재활원": "https://www.nrc.go.kr",
+  "LH마이홈": "https://www.myhome.go.kr",
+  "한국도로공사": "https://www.ex.co.kr",
+  "한국전력": "https://www.kepco.co.kr",
+  "한전": "https://www.kepco.co.kr",
+  "교육부": "https://www.moe.go.kr",
+  "행정안전부": "https://www.mois.go.kr",
+  "국립특수교육원": "https://www.nise.go.kr",
+  "한국대학교육협의회": "https://www.kcue.or.kr",
+  "한국지능정보사회진흥원": "https://www.nia.or.kr",
+  "아이돌봄": "https://www.idolbom.go.kr",
+  "국세상담센터": "https://www.nts.go.kr",
+  "시청자미디어재단": "https://www.kcmf.or.kr",
+  "장애인기업종합지원센터": "https://www.debc.or.kr",
+  "한국농아인협회": "https://www.deafkorea.com",
+  "한국시각장애인연합회": "http://www.kbuwel.or.kr",
+  "한국척수장애인협회": "https://www.kscia.org",
+  "한국장애인도우미견협회": "http://helpdog.org",
+  "중앙·지역발달장애인지원센터": "https://www.broso.or.kr",
+  "장애인보조기기센터": "https://knat.go.kr",
+  "한국장애인문화예술원": "https://kdac.or.kr",
+  "산업통상부": "https://www.motir.go.kr",
+  "보건복지상담센터": "https://www.129.go.kr"
+
+};
+const ORG_PATTERN = Object.keys(ORG_LINKS)
+  .sort((a, b) => b.length - a.length)
+  .join("|");
+
 // 전화번호(☎ 뒤 번호)는 tel: 링크, 홈페이지 주소는 새 창 링크로 변환 (esc 처리 후 사용)
-function linkify(text) {
+// withOrgs=true 이면 ORG_LINKS 에 있는 기관명도 홈페이지 링크로 변환 (문의처용)
+function linkify(text, withOrgs) {
   const safe = esc(text);
-  const re = /(☎\s*)(\d[\d-]*)|(?<![@\w.])((?:https?:\/\/)?(?:[가-힣a-z0-9-]+\.)+(?:go\.kr|or\.kr|co\.kr|kr|net|com)(?:\/[a-z0-9\-._~\/?=%#]*)?)/gi;
-  return safe.replace(re, (m, icon, tel, url) => {
+  const orgPart = withOrgs ? `(?<![가-힣])(${ORG_PATTERN})|` : "()";
+  const re = new RegExp(
+    `(☎\\s*)(\\d[\\d-]*)|` + orgPart +
+    `(?<![@\\w.])((?:https?:\\/\\/)?(?:[가-힣a-z0-9-]+\\.)+(?:go\\.kr|or\\.kr|co\\.kr|kr|net|com)(?:\\/[a-z0-9\\-._~\\/?=%#]*)?)`,
+    "gi"
+  );
+  return safe.replace(re, (m, icon, tel, org, url) => {
     if (tel) {
       return `${icon}<a class="auto-link" href="tel:${tel.replace(/-/g, "")}">${tel}</a>`;
+    }
+    if (org) {
+      return `<a class="auto-link" href="${ORG_LINKS[org]}" target="_blank" rel="noopener noreferrer">${org}</a>`;
     }
     const href = /^https?:\/\//i.test(url) ? url : "https://" + url;
     return `<a class="auto-link" href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>`;
@@ -2496,7 +2542,7 @@ function render() {
   } else if (customFilterActive) {
     listTitleEl.textContent = activeCat === "전체" ? "✨ 나에게 맞는 추천 복지서비스" : `✨ 맞춤 추천 · ${activeCat}`;
   } else {
-    listTitleEl.textContent = activeCat === "전체" ? "전체 복지서비스 목록" : `${activeCat} 분야 복지서비스`;
+    listTitleEl.textContent = activeCat === "전체" ? "전체 복지서비스 목록 " : `${activeCat} 분야 복지서비스`;
   }
   countEl.textContent = `총 ${filtered.length}개 서비스`;
 
@@ -2545,6 +2591,7 @@ function render() {
 
 const detailModal = document.getElementById("detailModal");
 const detailBody = document.getElementById("detailBody");
+let detailOpen = false;
 
 function openDetail(id) {
   const s = services.find(x => x.id === id);
@@ -2554,17 +2601,38 @@ function openDetail(id) {
     <div class="detail-item"><b>지원 대상</b><br>${esc(s.target)}</div>
     <div class="detail-item"><b>지원 내용</b><br>${esc(s.support)}</div>
     <div class="detail-item"><b>신청 방법</b><br>${linkify(s.apply)}</div>
-    <div class="detail-item"><b>문의처</b><br>${linkify(s.contact)}</div>
+    <div class="detail-item"><b>문의처</b><br>${linkify(s.contact, true)}</div>
     <div class="detail-source">📖 출처: ${esc(s.source)}</div>
   `;
   detailModal.classList.add("open");
   document.body.style.overflow = "hidden";
+  // 팝업을 브라우저 '뒤로가기' 기록에 한 칸 추가 → 폰 뒤로가기로 팝업만 닫힘
+  if (!detailOpen) {
+    try { history.pushState({ detail: true }, ""); } catch (e) {}
+  }
+  detailOpen = true;
 }
 
-function closeDetail() {
+// 화면에서 팝업만 숨기기
+function hideDetail() {
   detailModal.classList.remove("open");
   document.body.style.overflow = "";
+  detailOpen = false;
 }
+
+// ✕ 버튼, 바깥 클릭, Esc로 닫을 때: 쌓아 둔 기록 한 칸도 같이 되돌림
+function closeDetail() {
+  if (detailOpen && history.state && history.state.detail) {
+    history.back();      // → popstate 이벤트에서 hideDetail() 실행
+  } else {
+    hideDetail();
+  }
+}
+
+// 폰/브라우저 뒤로가기를 눌렀을 때
+window.addEventListener("popstate", () => {
+  if (detailOpen) hideDetail();
+});
 
 document.getElementById("detailClose").addEventListener("click", closeDetail);
 detailModal.addEventListener("click", e => {
