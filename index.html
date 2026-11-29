@@ -1,0 +1,2635 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6d84b">
+<title>2026 나에게 힘이 되는 복지서비스 (장애인)</title>
+<style>
+  :root {
+    --yellow: #f6d84b;
+    --yellow-deep: #e8c325;
+    --pale: #fff8d8;
+    --cream: #fffdf2;
+    --bg: #fffdf5;
+    --ink: #403719;
+    --muted: #766d50;
+    --line: #f0e5b7;
+    --gold: #a77d00;
+    --white: #ffffff;
+    --shadow: 0 0.3rem 1rem rgba(122, 98, 0, 0.08);
+  }
+
+  /* 기본 루트 폰트 사이즈 (글자 크게/작게 버튼으로 동적 제어됨) */
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* 맨 위 상단 접근성 및 맞춤서비스 유틸리티 바 */
+  .top-utility {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 251, 224, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 1rem;
+  }
+
+  .top-utility-inner {
+    max-width: 64rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .top-badge {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #6b5300;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .font-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid #e7d794;
+    border-radius: 999px;
+    padding: 0.18rem;
+    gap: 0.2rem;
+  }
+
+  .u-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: background 0.15s, transform 0.1s;
+    min-height: 2.15rem;
+  }
+
+  .u-btn:hover {
+    background: var(--pale);
+  }
+
+  .u-btn:active {
+    transform: scale(0.97);
+  }
+
+  .u-size-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 0.35rem;
+    min-width: 3.1rem;
+    text-align: center;
+  }
+
+  .custom-find-btn {
+    background: var(--ink);
+    color: #ffe979;
+    border: 1px solid var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 0.2rem 0.6rem rgba(64, 55, 25, 0.18);
+    transition: all 0.15s;
+    min-height: 2.25rem;
+  }
+
+  .custom-find-btn:hover {
+    background: #574b23;
+    transform: translateY(-1px);
+  }
+
+  /* 헤더 영역 */
+  header {
+    background: linear-gradient(135deg, #ffe979, #f6d84b);
+    padding: 1.75rem 1.15rem 1.5rem;
+    border-radius: 0 0 1.75rem 1.75rem;
+    box-shadow: 0 0.35rem 1.25rem rgba(182, 143, 0, 0.12);
+  }
+
+  .wrap {
+    max-width: 64rem;
+    margin: 0 auto;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #6b5200;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.65rem, 4.5vw, 2.45rem);
+    margin: 0.75rem 0 0.45rem;
+    line-height: 1.22;
+    font-weight: 900;
+    color: #362e12;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #5e4c10;
+    font-weight: 500;
+  }
+
+  /* 검색창 */
+  .searchbox {
+    margin-top: 1.2rem;
+    background: var(--white);
+    border: 2px solid #f0df94;
+    border-radius: 1rem;
+    padding: 0.65rem 0.9rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    box-shadow: 0 0.35rem 1.1rem rgba(154, 120, 0, 0.12);
+  }
+
+  .searchbox:focus-within {
+    border-color: var(--gold);
+  }
+
+  .searchbox input {
+    border: 0;
+    outline: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    width: 100%;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .clear-search {
+    border: 0;
+    background: var(--pale);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+
+  .clear-search.show {
+    display: inline-block;
+  }
+
+  /* 메인 영역 */
+  main {
+    padding: 1.35rem 1rem 3.5rem;
+  }
+
+  .sectionhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.8rem 0 0.75rem;
+  }
+
+  .sectionhead h2 {
+    font-size: 1.25rem;
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .sectionhead small {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* 8대 분야 퀵 버튼 그리드 */
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin: 0.25rem 0 1.4rem;
+  }
+
+  .quick button {
+    border: 1px solid var(--line);
+    background: var(--cream);
+    border-radius: 1rem;
+    padding: 0.8rem 0.45rem;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    box-shadow: 0 0.15rem 0.4rem rgba(122, 98, 0, 0.04);
+  }
+
+  .quick button:hover,
+  .quick button.active {
+    background: var(--yellow);
+    border-color: var(--yellow-deep);
+    transform: translateY(-2px);
+  }
+
+  .quick .q-icon {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .quick .q-cnt {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .quick button.active .q-cnt {
+    color: #4b3900;
+  }
+
+  /* 분야 탭: 옆으로 넘기지 않고 줄바꿈으로 한눈에 */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.2rem 0 0.6rem;
+  }
+
+  /* 대상·조건 필터 줄 */
+  .target-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0 0.9rem;
+  }
+  .target-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 0.35rem;
+  }
+  .target-btn {
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+    color: #6d603b;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .target-btn:hover { border-color: #dec86e; }
+  .target-btn.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #403200;
+    font-weight: 800;
+  }
+
+  .tab {
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+    color: #6d603b;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #403200;
+    font-weight: 800;
+  }
+
+  /* 맞춤 추천 활성 배너 */
+  .custom-banner {
+    display: none;
+    background: #fff6c9;
+    border: 1.5px solid #e6c645;
+    border-radius: 1rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .custom-banner.show {
+    display: flex;
+  }
+
+  .custom-banner-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #4d3c00;
+  }
+
+  .custom-banner-actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  /* 카드 리스트 */
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+
+
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 1.15rem;
+    padding: 1.1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.15s;
+  }
+
+  .card:hover {
+    border-color: #dec86e;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-block;
+    background: #fff3b5;
+    color: #765900;
+    border-radius: 999px;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .num-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  .match-tag {
+    display: inline-block;
+    margin-top: 0.45rem;
+    background: #eef7e6;
+    color: #2c6614;
+    border: 1px solid #cce3b8;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .card h3 {
+    font-size: 1.08rem;
+    margin: 0.6rem 0 0.45rem;
+    line-height: 1.35;
+    font-weight: 800;
+    color: #2f2810;
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #635b44;
+    margin: 0 0 0.85rem;
+  }
+
+
+  /* 카드 내용: 핵심 박스 + 정보 행 */
+  .key-box {
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 0.75rem 0.85rem;
+    margin: 0.2rem 0 0.8rem;
+  }
+  .key-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .key-value {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #3d3314;
+    word-break: keep-all;
+  }
+  .info-list {
+    margin: 0 0 0.9rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 0.5rem;
+    align-items: start;
+  }
+  .info-row dt {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .info-row dd {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #3d3314;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0.58rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+  }
+
+  .primary {
+    background: var(--yellow);
+    color: #423200;
+    flex: 1;
+  }
+
+  .secondary {
+    background: #fff8db;
+    color: #6a5719;
+    border: 1px solid #f0e3a7;
+  }
+
+  .secondary.saved {
+    background: #ffe98a;
+    color: #423200;
+    border-color: #e0be36;
+  }
+
+  /* 상세 정보 패널 */
+  .detail {
+    display: none;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #544b34;
+  }
+
+  .detail.open {
+    display: block;
+  }
+
+  .detail-item {
+    margin-bottom: 0.65rem;
+  }
+
+  .detail-item b {
+    display: inline-block;
+    color: #3d3314;
+    background: var(--pale);
+    padding: 0.08rem 0.45rem;
+    border-radius: 0.35rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.82rem;
+  }
+
+  .detail-source {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* 상세정보 팝업 */
+  .modal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 30, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 200;
+  }
+  .modal-back.open { display: flex; }
+  .modal-box {
+    position: relative;
+    background: var(--white);
+    border-radius: 1.15rem;
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 1.4rem 1.3rem 1.2rem;
+    box-shadow: 0 1rem 2.5rem rgba(60, 45, 0, 0.25);
+  }
+  .modal-box h3 {
+    margin: 0.2rem 2rem 0.9rem 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #2f2810;
+  }
+  .auto-link {
+    color: #8a5d00;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+  .auto-link:hover { color: #5c3d00; }
+
+  .modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    border: 0;
+    background: var(--pale);
+    color: #6a5719;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .note {
+    background: #fff8d9;
+    border: 1px solid #f0e2a1;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #655522;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 2.2rem 1rem;
+    text-align: center;
+    color: #8b805d;
+    background: var(--white);
+    border: 1.5px dashed #e8dba8;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    text-align: center;
+    color: #8b805d;
+    font-size: 0.82rem;
+    padding: 1.75rem 1rem 2.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--cream);
+  }
+
+  /* 맞춤서비스 찾기 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(38, 32, 12, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--bg);
+    border: 2px solid var(--yellow);
+    border-radius: 1.35rem;
+    width: 100%;
+    max-width: 42rem;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1rem 2.5rem rgba(38, 32, 12, 0.25);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, #ffe979, #f6d84b);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #362e12;
+  }
+
+  .close-modal {
+    border: 0;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--ink);
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .modal-body {
+    padding: 1.2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .q-block h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .chip {
+    border: 1.5px solid #e6d79c;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .chip:hover {
+    background: var(--pale);
+  }
+
+  .chip.selected {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffe979;
+  }
+
+  .modal-footer {
+    padding: 0.95rem 1.25rem;
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .preview-count {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #5c4900;
+  }
+
+  .modal-btns {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* 토스트 메시지 (alert 대체) */
+  .toast {
+    position: fixed;
+    bottom: 1.4rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--ink);
+    color: #ffe979;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.25);
+    z-index: 300;
+    transition: transform 0.25s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== 모바일 상단 정리 (PC는 그대로) ===== */
+  .font-toggle, .mobile-wizard { display: none; }
+  .top-badge .tb-short { display: none; }
+  .brand-call { text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .top-utility { padding: 0.4rem 0.8rem; }
+    .top-utility-inner { flex-wrap: nowrap; }
+    .top-badge .tb-full { display: none; }
+    .top-badge .tb-short { display: inline; }
+
+    /* 글자 크기: 버튼 하나로 줄이고, 누르면 작은 팝업으로 */
+    .top-controls { position: relative; flex-wrap: nowrap; }
+    .font-toggle {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid #e7d794;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      min-height: 2rem;
+      white-space: nowrap;
+    }
+    .font-group {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.45rem);
+      z-index: 95;
+      box-shadow: 0 0.4rem 1rem rgba(60, 45, 0, 0.2);
+      padding: 0.25rem;
+    }
+    .font-group.open { display: inline-flex; }
+
+    /* 맞춤서비스: 위쪽 작은 버튼은 숨기고 검색창 아래 큰 버튼으로 */
+    .custom-find-btn.desktop-only { display: none; }
+    .mobile-wizard {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.7rem;
+      font-size: 1rem;
+      min-height: 2.9rem;
+    }
+
+    /* 헤더 압축: 배지 한 줄 + 제목 + 검색창 */
+    header { padding: 0.9rem 1rem 1.1rem; }
+    .brand-row { flex-wrap: nowrap; }
+    .brand { font-size: 0.72rem; padding: 0.2rem 0.6rem; white-space: nowrap; }
+    .brand .hide-m { display: none; }
+    .hero h1 { font-size: 1.2rem; margin: 0.65rem 0 0; word-break: keep-all; }
+    .hero p { display: none; }
+    .searchbox { margin-top: 0.8rem; }
+  }
+
+  @media (min-width: 720px) {
+    header {
+      padding: 2.1rem 1.5rem 1.8rem;
+    }
+    .quick {
+      grid-template-columns: repeat(9, 1fr);
+    }
+    main {
+      padding: 1.6rem 1.5rem 4rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 맨 위 상단: 글자 크게/작게 버튼 + 맞춤서비스 찾기 버튼 -->
+<div class="top-utility" role="region" aria-label="화면 글자 크기 및 맞춤서비스 찾기">
+  <div class="top-utility-inner">
+    <div class="top-badge">📘 <span class="tb-full">2026 보건복지부 장애인 복지안내 (총 90종)</span><span class="tb-short">2026 장애인 복지안내</span></div>
+    <div class="top-controls">
+      <button type="button" class="u-btn font-toggle" id="fontToggleBtn" aria-label="글자 크기 조절 열기" aria-expanded="false">가 글자크기</button>
+      <div class="font-group" id="fontGroup" role="group" aria-label="글자 크기 조절">
+        <button type="button" class="u-btn" id="fontDownBtn" aria-label="글자 작게">가- 작게</button>
+        <span class="u-size-label" id="fontScaleLabel">100%</span>
+        <button type="button" class="u-btn" id="fontUpBtn" aria-label="글자 크게">가+ 크게</button>
+      </div>
+      <button type="button" class="custom-find-btn desktop-only" id="openWizardBtn">
+        <span>✨</span> 맞춤서비스 찾기
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header>
+  <div class="wrap hero">
+    <div class="brand-row">
+      <div class="brand">보건복지부 · 2026년 6월 기준</div>
+      <a class="brand brand-call" href="tel:129"><span class="hide-m">보건복지상담센터 </span>☎129</a>
+    </div>
+    <h1>2026 나에게 힘이 되는 복지서비스</h1>
+    <p>장애인 분야 90개 전체 복지사업의 지원 대상, 내용, 신청 방법을 한눈에 검색하세요.</p>
+    <div class="searchbox">
+      <span aria-hidden="true">🔎</span>
+      <input id="search" type="search" aria-label="복지서비스 검색" placeholder="서비스명, 장애유형, 지원내용, 키워드(예: 연금, 바우처, 보육료, 자동차) 검색">
+      <button type="button" class="clear-search" id="clearSearchBtn">지우기</button>
+    </div>
+    <button type="button" class="custom-find-btn mobile-wizard" id="openWizardBtn2"><span>✨</span> 맞춤서비스 찾기</button>
+  </div>
+</header>
+
+<!-- 메인 본문 -->
+<main class="wrap">
+  <!-- 분야 탭 -->
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" class="tab active" data-filter="전체">전체 (90)</button>
+    <button type="button" class="tab" data-filter="건강">건강 (10)</button>
+    <button type="button" class="tab" data-filter="임신·출산">임신·출산 (2)</button>
+    <button type="button" class="tab" data-filter="양육">양육 (11)</button>
+    <button type="button" class="tab" data-filter="교육">교육 (7)</button>
+    <button type="button" class="tab" data-filter="주거">주거 (2)</button>
+    <button type="button" class="tab" data-filter="생활지원">생활지원 (26)</button>
+    <button type="button" class="tab" data-filter="돌봄(안전·활동지원)">돌봄(안전·활동지원) (13)</button>
+    <button type="button" class="tab" data-filter="고용">고용 (19)</button>
+    <button type="button" class="tab" data-filter="즐겨찾기">★ 내 즐겨찾기</button>
+  </div>
+
+  <!-- 대상·조건 필터 -->
+  <div class="target-row" id="targetRow">
+    <button type="button" class="target-btn active" data-aud="all">전체 대상</button>
+    <button type="button" class="target-btn" data-aud="child"> 아동·청소년</button>
+    <button type="button" class="target-btn" data-aud="adult"> 성인 (만 18세↑)</button>
+    <button type="button" class="target-btn" data-aud="family"> 부모·가족·세대</button>
+    <button type="button" class="target-btn" data-aud="free"> 소득 무관</button>
+  </div>
+
+  <!-- 맞춤서비스 추천 적용 알림 배너 -->
+  <div class="custom-banner" id="customBanner">
+    <div class="custom-banner-text" id="customBannerText">✨ 맞춤서비스 추천 결과가 적용되었습니다.</div>
+    <div class="custom-banner-actions">
+      <button type="button" class="btn secondary" id="editWizardBtn">조건 변경</button>
+      <button type="button" class="btn primary" id="resetWizardBtn">전체 목록으로</button>
+    </div>
+  </div>
+
+  <div class="sectionhead">
+    <h2 id="listTitle">전체 복지서비스 목록</h2>
+    <small id="count">90개 정보</small>
+  </div>
+
+  <!-- 서비스 카드 컨테이너 -->
+  <div class="cards" id="cards"></div>
+
+  <!-- 하단 안내 박스 -->
+  <div class="note">
+    <b>📌 신청 전 필수 확인 안내</b><br>
+    본 애플리케이션은 보건복지부 발간 <b>「2026 나에게 힘이 되는 복지서비스(장애인)」</b> 안내서(1~90번 전체 수록)를 바탕으로 제작되었습니다. 세부 선정 기준과 지원 금액, 신청 서류는 개인의 소득·재산·장애정도 및 지자체 여건에 따라 달라질 수 있으므로 신청 전 <b>읍·면·동 주민센터(행정복지센터)</b> 또는 <b>보건복지상담센터(☎129)</b>, <b>복지로(www.bokjiro.go.kr)</b>를 통해 반드시 확인하시기 바랍니다.
+  </div>
+</main>
+
+<footer>
+  2026 나에게 힘이 되는 복지서비스 (장애인편 · 01~90번 전체 수록)<br>
+  출처: 보건복지부 · 한국사회보장정보원 · 사회보장위원회 (2026년 6월 기준)
+</footer>
+
+<!-- 맞춤서비스 찾기 모달 -->
+<div class="modal-backdrop" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="wizardTitle">✨ 나에게 맞는 복지서비스 찾기</h2>
+      <button type="button" class="close-modal" id="closeWizardBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="q-block">
+        <h3>1. 연령대를 선택해 주세요</h3>
+        <div class="chip-group" data-q="age">
+          <button type="button" class="chip selected" data-val="all">전체 연령</button>
+          <button type="button" class="chip" data-val="child">영유아·아동 (18세 미만)</button>
+          <button type="button" class="chip" data-val="adult">성인 (18세~64세)</button>
+          <button type="button" class="chip" data-val="senior">어르신 (65세 이상)</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <h3>2. 해당되는 장애 유형 또는 특성을 선택해 주세요</h3>
+        <div class="chip-group" data-q="type">
+          <button type="button" class="chip selected" data-val="all">전체·일반 등록장애인</button>
+          <button type="button" class="chip" data-val="severe">심한 장애 (중증)</button>
+          <button type="button" class="chip" data-val="mild">심하지 않은 장애 (경증)</button>
+          <button type="button" class="chip" data-val="dev">발달장애 (지적·자폐성)</button>
+          <button type="button" class="chip" data-val="phys">지체·뇌병변·척수장애</button>
+          <button type="button" class="chip" data-val="sensory">시각·청각·언어장애</button>
+          <button type="button" class="chip" data-val="female">여성장애인</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <h3>3. 가구 소득·자격 기준을 선택해 주세요</h3>
+        <div class="chip-group" data-q="income">
+          <button type="button" class="chip selected" data-val="all">소득 무관 / 전체 보기</button>
+          <button type="button" class="chip" data-val="basic">기초생활수급자·차상위·의료급여</button>
+          <button type="button" class="chip" data-val="mid">기준 중위소득 70~180% 이하</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <h3>4. 가장 필요한 지원 분야를 선택해 주세요</h3>
+        <div class="chip-group" data-q="need">
+          <button type="button" class="chip selected" data-val="all">모든 분야</button>
+          <button type="button" class="chip" data-val="건강">건강·의료·재활</button>
+          <button type="button" class="chip" data-val="임신·출산">임신·출산</button>
+          <button type="button" class="chip" data-val="양육">양육·보육·아동수당</button>
+          <button type="button" class="chip" data-val="교육">교육·운전·정보화</button>
+          <button type="button" class="chip" data-val="주거">주거·주택개조</button>
+          <button type="button" class="chip" data-val="생활지원">연금·수당·요금감면·세제</button>
+          <button type="button" class="chip" data-val="돌봄(안전·활동지원)">활동지원·주간활동·돌봄</button>
+          <button type="button" class="chip" data-val="고용">취업·훈련·창업·고용지원</button>
+          <button type="button" class="chip" data-val="employer">장애인 고용 사업주·시설</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="preview-count" id="wizardPreviewCount">조건에 맞는 서비스: 90개</div>
+      <div class="modal-btns">
+        <button type="button" class="btn secondary" id="wizardClearChoiceBtn">선택 초기화</button>
+        <button type="button" class="btn primary" id="applyWizardBtn">추천 서비스 보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 안내 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-back" id="detailModal">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="detailClose" aria-label="닫기">✕</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script>
+// 2026 나에게 힘이 되는 복지서비스(장애인) PDF 01번~90번 전체 데이터
+const services = [
+  // [1] 건강 (01~10)
+  {
+    id: 1, cat: "건강", tag: "심리상담 바우처",
+    name: "발달장애인 부모 상담 지원",
+    summary: "발달장애인(지적·자폐성) 자녀를 양육하는 부모·보호자에게 개별 또는 집단 심리상담 바우처를 지원합니다.",
+    target: "발달장애인(지적·자폐성 장애, 부장애 포함) 자녀를 둔 부모 및 보호자. 영유아(9세 미만)는 장애 미등록이라도 발달재활서비스 의뢰서 또는 최근 6개월 이내 의사 소견서(진단서)로 대체 가능.",
+    support: "심리상담 바우처 월 16만 원을 12개월 동안 제공 (필요 시 심사 거쳐 1회 최대 12개월 연장 가능).",
+    limit: "월 16만 원 × 12개월 (심리상담)",
+    apply: "주민등록상 주소지 관할 읍·면·동 주민센터 또는 시·군·구 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 8쪽 (01번)",
+    age: ["child", "adult"], type: ["dev"], income: ["all"]
+  },
+  {
+    id: 2, cat: "건강", tag: "바우처",
+    name: "발달재활서비스",
+    summary: "성장기 장애아동의 인지·의사소통·적응행동 향상을 위해 언어·미술·음악·놀이심리 등 재활서비스 이용권을 지급합니다.",
+    target: "기준 중위소득 180% 이하 가구의 18세 미만 장애아동(뇌병변·지적·자폐성·언어·청각·시각). 재학 중인 경우 20세 미만까지 가능(9세 미만은 의뢰서·검사자료로 대체 가능).",
+    support: "매월 18만~26만 원의 발달재활 서비스이용권(바우처) 지급. 시·군·구 지정 기관 중 선택 이용.",
+    limit: "월 18만~26만 원 (바우처)",
+    user: "장애 아동",
+    cond: "기준 중위소득 180% 이하 가구",
+    apply: "본인·친족 등이 아동 주소지 읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 9쪽 (02번)",
+    age: ["child"], type: ["dev", "phys", "sensory"], income: ["mid", "basic"]
+  },
+  {
+    id: 3, cat: "건강", tag: "의료급여",
+    name: "의료급여 제도",
+    summary: "생활유지 능력이 없거나 생활이 어려운 저소득층에게 진찰·검사·치료·입원·요양비·건강검진 등 의료서비스를 지원합니다.",
+    target: "의료급여 1종 수급자(기초생활수급자 중 근로무능력가구, 희귀·중증난치질환자, 중증질환자, 시설수급자 등) 및 2종 수급자.",
+    support: "진찰·검사·약제·처치·수술·입원 지원(1종 입원 면제·외래 1~2천원, 2종 입원 10%·외래 1천원~15%), 요양비, 임신·출산 진료비(태아당 100만 원), 장애인보조기기 구입비 지급.",
+    limit: "진료·입원·수술비 지원 (1·2종 차등)",
+    apply: "주민등록상 주소지 또는 실제 거주지 관할 시·군·구(읍·면·동)에 연중 신청.",
+    contact: "주소지 관할 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 10쪽 (03번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["basic"]
+  },
+  {
+    id: 4, cat: "건강", tag: "의료비 지원",
+    name: "장애 입양 아동 의료비 지원",
+    summary: "장애아동을 입양하여 양육하는 가정에 진료·상담·재활 및 치료에 드는 의료비를 지원합니다.",
+    target: "장애아동을 입양하여 양육하는 가정.",
+    support: "장애아동의 의료비(진료, 상담, 재활 및 치료 소요 비용)를 연간 최대 260만 원까지 지급.",
+    limit: "연 최대 260만 원 (의료비)",
+    apply: "시·군·구청에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 11쪽 (04번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 5, cat: "건강", tag: "의료비 지원",
+    name: "장애인 의료비 지원",
+    summary: "의료급여 2종 수급권자 및 차상위 본인부담경감대상 등록장애인의 의료기관 진료비 본인부담금을 지원합니다.",
+    target: "등록장애인 중 의료급여 2종 수급권자 및 차상위 본인부담경감대상자(기준 중위소득 50% 이하 만성질환자 및 만 18세 미만 아동 등).",
+    support: "의료기관 급여항목 본인부담금 지원: 1차 의료기관 외래 750원(입원 전액), 2·3차 의료기관 외래·입원 본인부담금 전액 지원(식대 및 약제비 미지원).",
+    limit: "본인부담금 지원 (1차 외래 750원)",
+    apply: "의료기관 진료 시 의료급여증, 장애인등록증 등 제출(자격확인만으로 지원).",
+    contact: "주소지 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 12쪽 (05번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["basic"]
+  },
+  {
+    id: 6, cat: "건강", tag: "재활의료",
+    name: "장애인 의료재활시설 이용",
+    summary: "장애인 의료재활시설에서 장애 진단 및 재활치료, 보장구 제작·수리, 의료재활상담 서비스를 제공합니다.",
+    target: "등록장애인 우선 지원(의료급여 수급권자 및 시·군·구청장 추천 환자는 무료 이용 가능).",
+    support: "장애 진단 및 재활치료, 보장구 제작·수리, 장애인 의료재활상담, 재활 관련 교육 등.",
+    limit: "진단·재활치료·보장구 제작·수리",
+    apply: "시·도청, 시·군·구청 문의 후 장애인 의료재활시설에 장애인등록증·건강보험증(또는 의료급여증) 지참 방문.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 13쪽 (06번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys"], income: ["all", "basic"]
+  },
+  {
+    id: 7, cat: "건강", tag: "건강검진",
+    name: "장애친화 건강검진",
+    summary: "유니버설 검진장비와 편의시설, 수어통역 등 검진보조인력을 갖춘 지정 기관에서 안전하게 건강검진을 받도록 지원합니다.",
+    target: "장애인 및 노인 등 거동이 불편한 수검자(중증장애인 이용 시 검진기관에 별도 검진가산비용 추가 지원).",
+    support: "유니버설 검진장비, 장애친화 탈의실·접수대, 수어통역사 등 검진보조인력 배치로 예방의료서비스 접근성 보장.",
+    limit: "장애친화 검진장비·수어통역 지원",
+    apply: "건강검진표와 장애인등록증을 지참하여 전국 지정 장애인 건강검진 기관(30개소) 방문 검진.",
+    contact: "보건복지상담센터(☎129) / 국립재활원(☎02-901-1400) 등 전국 지정병원",
+    source: "2026 장애인 복지서비스 안내서 14쪽 (07번)",
+    age: ["adult", "senior"], type: ["all", "severe", "phys", "sensory"], income: ["all"]
+  },
+  {
+    id: 8, cat: "건강", tag: "보건·복지연계",
+    name: "지역장애인보건의료센터",
+    summary: "관할 시·도 내 장애인에게 보건의료와 복지 서비스를 통합 연계하여 지역사회 조기 복귀와 건강관리를 지원합니다.",
+    target: "관할 시·도 내 거주 장애인 또는 손상·질병 발생 후 일정 기간 내 장애인이 될 것으로 예상되는 자.",
+    support: "장애인 건강보건관리사업 연계, 보건소 지역사회중심재활사업 지원, 장애인 자조모임·건강리더 양성 등(전국 17개소 운영).",
+    limit: "건강보건관리·재활·자조모임 지원",
+    apply: "인근 지역장애인보건의료센터(서울재활병원, 서울보라매병원, 분당서울대병원, 양산부산대병원 등) 방문 이용.",
+    contact: "보건복지상담센터(☎129) / 전국 17개소 지역장애인보건의료센터",
+    source: "2026 장애인 복지서비스 안내서 15쪽 (08번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 9, cat: "건강", tag: "주치의 · 2026확대",
+    name: "장애인 건강주치의 시범사업",
+    summary: "장애인이 선택한 주치의로부터 만성질환 및 장애 관련 건강상태를 지속적·포괄적으로 관리받도록 지원합니다.",
+    target: "일반건강관리: 모든 장애인 / 주장애·통합관리: 지체·뇌병변·시각·지적·정신·자폐성 중증장애인.",
+    support: "주치의를 통한 지속적·포괄적 건강관리(일반건강관리, 주장애관리, 통합관리). ※ 2026.7.1.부터 방문재활 서비스 신규 도입.",
+    limit: "주치의 포괄 건강관리 (방문재활 신규)",
+    apply: "시범사업 참여 의료기관 방문 후 이용 신청서 및 개인정보 동의서 작성·제출.",
+    contact: "보건복지상담센터(☎129) / 국민건강보험공단(www.nhis.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 16쪽 (09번)",
+    age: ["child", "adult", "senior"], type: ["all", "severe", "phys", "sensory", "dev"], income: ["all"]
+  },
+  {
+    id: 10, cat: "건강", tag: "치료지원",
+    name: "특수교육대상자 치료지원 서비스",
+    summary: "특수교육대상 학생의 교육 효율을 높이기 위해 물리·작업치료 및 언어·청능·보행 훈련 등 치료지원을 제공합니다.",
+    target: "특수교육대상자 중 교육을 효율적으로 실시하기 위하여 치료지원을 필요로 하는 학생.",
+    support: "병·의원, 장애인복지관, 사설치료실 등에서 물리치료·작업치료, 언어·청능·감각운동지각·보행·시기능·심리행동적응훈련 이용(발달재활서비스와 동일 영역 중복 불가).",
+    limit: "물리·작업·언어치료 등 이용 지원",
+    apply: "소속 학교 또는 관할 특수교육지원센터에 신청.",
+    contact: "교육부 상담센터(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 17쪽 (10번)",
+    age: ["child"], type: ["all", "dev", "phys", "sensory"], income: ["all"]
+  },
+
+  // [2] 임신·출산 (11~12)
+  {
+    id: 11, cat: "임신·출산", tag: "출산지원금",
+    name: "여성장애인 출산비용 지원",
+    summary: "출산(임신기간 4개월 이상 유산·사산 포함)한 등록 여성장애인에게 태아 1인 기준 120만 원을 지급합니다.",
+    target: "출산(임신기간 4개월 이상 유산, 사산 포함)한 등록 여성장애인.",
+    support: "태아 1인 기준 120만 원 지급 (기초생활보장 해산급여, 첫만남이용권과 중복지원 가능).",
+    limit: "태아 1인당 120만 원",
+    apply: "거주지 읍·면·동 주민센터 방문 또는 정부24(www.gov.kr), 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 18쪽 (11번)",
+    age: ["adult"], type: ["female"], income: ["all"]
+  },
+  {
+    id: 12, cat: "임신·출산", tag: "출산지원금",
+    name: "출산비용 지원",
+    summary: "출산한 기초생활수급자, 긴급복지 지원대상자, 등록 여성장애인에게 출산비용을 지원합니다.",
+    target: "출산(유산, 사산 포함)한 생계·의료·주거급여 수급자, 긴급복지 지원대상자, 등록 여성장애인.",
+    support: "생계·의료·주거급여 수급자 및 긴급복지 대상자: 아이 1명당 70만 원(쌍둥이 140만 원) / 등록 여성장애인: 아이 1명당 120만 원.",
+    limit: "아이 1명당 120만 원 (등록 여성장애인)",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 19쪽 (12번)",
+    age: ["adult"], type: ["female"], income: ["basic", "all"]
+  },
+
+  // [3] 양육 (13~23)
+  {
+    id: 13, cat: "양육", tag: "가족휴식",
+    name: "발달장애인 가족휴식 지원",
+    summary: "발달장애인 가족의 양육 스트레스 해소와 정서적 안정을 위해 힐링캠프, 테마여행, 자율여행을 지원합니다.",
+    target: "발달장애인(지적·자폐성 장애, 부장애 포함) 및 그 가족(만 9세 미만 영유아는 의뢰서·의사소견서 대체 가능).",
+    support: "힐링캠프(가족·인식개선·동료상담캠프), 테마여행(체험·역사·문화여행), 자율여행(가족 수립 여행계획 소요경비 지원).",
+    limit: "힐링캠프·테마여행·자율여행 경비",
+    apply: "지역별 발달장애인지원센터 및 수행기관에 문의 후 신청.",
+    contact: "보건복지상담센터(☎129) / 중앙장애아동·발달장애인지원센터(☎02-3433-0743)",
+    source: "2026 장애인 복지서비스 안내서 20쪽 (13번)",
+    age: ["child", "adult"], type: ["dev"], income: ["all"]
+  },
+  {
+    id: 14, cat: "양육", tag: "긴급돌봄",
+    name: "발달장애인 긴급돌봄 서비스",
+    summary: "보호자의 입원·치료, 경조사, 신체적·심리적 소진 등 긴급 상황 발생 시 일시적 24시간 돌봄을 지원합니다.",
+    target: "만 6세 이상~만 65세 미만 등록 발달장애인(지적·자폐성).",
+    support: "1회 1~7일 이내(연 최대 30일) 24시간 돌봄 제공. 1일 이용료 15,000원(기초수급자·차상위 면제) 및 식비 15,000원 별도 부담.",
+    limit: "연 최대 30일 24시간 돌봄 (1일 15,000원)",
+    apply: "평일 주간은 지역발달장애인지원센터, 야간·주말·공휴일·당일은 지역별 발달장애인 긴급돌봄센터 신청.",
+    contact: "중앙·지역발달장애인지원센터(☎02-3433-0743)",
+    source: "2026 장애인 복지서비스 안내서 21쪽 (14번)",
+    age: ["child", "adult"], type: ["dev"], income: ["all", "basic"]
+  },
+  {
+    id: 15, cat: "양육", tag: "가정방문 돌봄",
+    name: "아이돌봄서비스",
+    summary: "양육공백이 발생한 가정에 아이돌보미가 찾아가 돌봄서비스를 제공하며 장애부모·장애아동 가정은 시간 확대를 지원합니다.",
+    target: "생후 3개월~12세 이하 아동이 있는 양육공백 가정(장애부모·장애아동·한부모·조손가정은 시간제 연 1,080시간 지원).",
+    support: "영아종일제(3~36개월, 월 200시간 이내) 및 시간제 기본형·종합형(연 960~1,080시간), 소득유형(가~마형)별 정부 차등 지원.",
+    limit: "영아종일제 월 200시간 / 시간제 연 960~1,080시간",
+    apply: "거주지 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 및 아이돌봄 누리집(idolbom.go.kr) 신청.",
+    contact: "아이돌봄 대표전화(☎1577-2514) / 읍·면·동 주민센터",
+    source: "2026 장애인 복지서비스 안내서 22쪽 (15번)",
+    age: ["child"], type: ["all"], income: ["all", "mid", "basic"]
+  },
+  {
+    id: 16, cat: "양육", tag: "바우처",
+    name: "언어발달 지원",
+    summary: "장애인 부모(조부모)의 만 12세 미만 비장애 자녀에게 언어발달진단, 언어재활, 독서·수화지도 바우처를 지원합니다.",
+    target: "부모(조손가정은 조부모) 중 한쪽이 시각·청각·언어·지적·자폐성·뇌병변 등록장애인이며 기준 중위소득 120% 이하 가구의 만 12세 미만 비장애 자녀.",
+    support: "매월 18만~24만 원의 언어발달 지원 이용권(바우처) 지급(시·군·구 지정 기관에서 이용).",
+    limit: "월 18만~24만 원 (바우처)",
+    apply: "거주지 읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 23쪽 (16번)",
+    age: ["child"], type: ["sensory", "dev", "phys"], income: ["mid", "basic"]
+  },
+  {
+    id: 17, cat: "양육", tag: "보육료 지원",
+    name: "장애아 방과후 보육료 지원",
+    summary: "어린이집의 방과후 보육을 이용하는 12세 이하 취학 장애아동에게 방과후 보육료를 지원합니다.",
+    target: "12세 이하 취학아동 중 어린이집의 방과후 보육을 이용하는 장애아동.",
+    support: "장애아 보육료의 50%(월 317,000원) 지원 (방학 중 일일 8시간 이상 이용 시 최대 월 317,000원 추가 지원).",
+    limit: "월 317,000원 (보육료 50%)",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "교육부 상담센터(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 24쪽 (17번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 18, cat: "양육", tag: "보육료 지원",
+    name: "장애아 보육료 지원",
+    summary: "어린이집을 이용하는 12세 이하 미취학 장애아동에게 소득 수준과 무관하게 보육료를 전액 수준으로 지원합니다.",
+    target: "장애인복지카드 소지 12세 이하 미취학 장애아동(5세 이하 의사진단서 제출자, 8세 이하 특수교육대상자 결과통지서 제출자 포함).",
+    support: "3~5세 누리반·장애아반 편성 아동 월 63만 4,000원 지급(일반연령반 편성 시 시·도지사 고시 연령별 보육료 수납한도액).",
+    limit: "월 63만 4,000원 (3~5세 누리반·장애아반)",
+    apply: "전국 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "교육부 상담센터(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 25쪽 (18번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 19, cat: "양육", tag: "돌봄·휴식지원",
+    name: "장애아가족 양육지원",
+    summary: "중증 장애아동 가정에 돌보미를 파견해 양육 부담을 덜어주고, 모든 장애아가족에게 휴식지원 프로그램을 제공합니다.",
+    target: "만 18세 미만 등록 장애정도가 심한 장애아와 생계·주거를 같이하는 가정(휴식지원은 소득 무관 만 18세 미만 모든 장애아가족).",
+    support: "돌봄서비스 아동 1인당 연 1,200시간 지원(기준 중위소득 120% 이하 무료, 초과 가정 40% 본인부담) 및 가족캠프·상담·자조모임 등 휴식지원.",
+    limit: "돌봄 연 1,200시간 · 휴식지원",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 26쪽 (19번)",
+    age: ["child"], type: ["severe"], income: ["all", "mid", "basic"]
+  },
+  {
+    id: 20, cat: "양육", tag: "연장형 보육",
+    name: "장애아동 그 밖의 연장형 보육료 지원(어린이집 이용 아동)",
+    summary: "어린이집 기본·연장보육 외에 야간연장, 야간12시간, 24시간, 휴일 보육서비스를 이용할 수 있도록 지원합니다.",
+    target: "장애아 보육료(취학 전)를 지원받는 아동 및 12세 이하 취학 장애아동(취학아동은 야간연장보육료에 한해 지원).",
+    support: "야간연장보육(19:30~24:00), 야간12시간보육(19:30~익일 07:30), 24시간보육, 휴일보육(일요일·공휴일 07:30~19:30) 보육료 지원.",
+    limit: "야간·24시간·휴일 연장보육료 지원",
+    apply: "이용 중인 어린이집을 통해 신청.",
+    contact: "교육부 상담센터(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 27쪽 (20번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 21, cat: "양육", tag: "현금급여",
+    name: "장애아동 양육수당",
+    summary: "어린이집·유치원·종일제 아이돌봄을 이용하지 않고 가정에서 양육하는 24~86개월 미만 장애아동에게 수당을 지급합니다.",
+    target: "어린이집·유치원·종일제 아이돌봄서비스를 이용하지 않고 가정에서 양육하는 24~86개월 미만 등록 장애아동.",
+    support: "24~36개월 미만 월 20만 원 / 36~86개월 미만 월 10만 원 지급.",
+    limit: "24~36개월 월 20만 원 / 36~86개월 월 10만 원",
+    apply: "전국 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "교육부 상담센터(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 28쪽 (21번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 22, cat: "양육", tag: "입양지원",
+    name: "장애아동 입양양육 지원",
+    summary: "장애아동을 입양한 가정의 양육 부담 경감을 위해 매월 양육보조금을 지급합니다.",
+    target: "장애아동을 입양한 가정.",
+    support: "장애아동을 입양한 가정에 양육보조금 지급.",
+    limit: "입양 장애아동 양육보조금 지급",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 29쪽 (22번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 23, cat: "양육", tag: "현금급여",
+    name: "장애아동수당",
+    summary: "저소득 가구의 18세 미만 등록 장애아동에게 장애 정도와 소득 수준에 따라 매월 장애아동수당을 지급합니다.",
+    target: "18세 미만 등록 장애아동 중 기초생활수급자 또는 차상위계층(학교 재학·휴학·의무교육 유예 중인 18~20세 포함, 장애인연금 중복 불가).",
+    support: "중증(생계·의료 월 22만 원 / 주거·교육·차상위 월 17만 원 / 보장시설 월 9만 원), 경증(생계·의료·주거·교육·차상위 월 11만 원 / 보장시설 월 3만 원).",
+    limit: "중증 월 17~22만 원 / 경증 월 11만 원",
+    apply: "전국 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "전국 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 30쪽 (23번)",
+    age: ["child"], type: ["severe", "mild"], income: ["basic"]
+  },
+
+  // [4] 교육 (24~30)
+  {
+    id: 24, cat: "교육", tag: "특수교육",
+    name: "국립특수학교 및 국립부설학교 특수학급 지원",
+    summary: "국립특수학교(급) 재학 특수교육대상 학생에게 지원인력 배치, 방과후학교, 돌봄교실을 운영·지원합니다.",
+    target: "국립특수학교(급)에 재학 중인 특수교육대상 학생.",
+    support: "신변처리·급식·등하교 돕는 특수교육 지원인력 배치, 방과후학교 및 돌봄교실 운영.",
+    limit: "특수교육 지원인력·방과후·돌봄 지원",
+    apply: "소속 학교에 신청.",
+    contact: "교육부(☎02-6222-6060)",
+    source: "2026 장애인 복지서비스 안내서 31쪽 (24번)",
+    age: ["child"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 25, cat: "교육", tag: "대학지원",
+    name: "대학의 장애학생지원센터 운영 지원",
+    summary: "대학(원)에 재학 중인 장애학생에게 학습·생활 지원인력, 원격 문자통역·자막·화면해설 및 보조기기를 지원합니다.",
+    target: "대학(원)에 재학 중인 장애학생(경증 및 기준 외 학생도 대학별 특별지원위원회 심의 시 가능).",
+    support: "일반교육지원인력(대필·이동), 전문교육지원인력(수어통역·속기·점역교정·화면해설), 원격 프로그램 및 장애유형별 보조기기 지원.",
+    limit: "대필·수어통역 등 교육지원인력 지원",
+    apply: "대학 내 장애학생지원센터 또는 학생지원부서에 신청.",
+    contact: "한국대학교육협의회(☎02-6915-7601)",
+    source: "2026 장애인 복지서비스 안내서 32쪽 (25번)",
+    age: ["adult"], type: ["all", "sensory", "phys"], income: ["all"]
+  },
+  {
+    id: 26, cat: "교육", tag: "학자금 채무면제",
+    name: "심신장애인 학자금대출 채무면제",
+    summary: "한국장학재단 학자금대출을 받은 후 심신장애로 상환이 어려워진 경우 대출 잔액 원금의 30~90%를 면제합니다.",
+    target: "최초 장애판정 이전에 한국장학재단 학자금대출을 실행한 채무자로, 본인 소득인정액이 기준 중위소득 90% 이하인 자.",
+    support: "장애정도 및 소득조건에 따라 대출 잔액 원금의 30%~90% 면제(면제되지 않은 잔여 채무 상환 후 면제 확정).",
+    limit: "학자금 대출 원금 30~90% 면제",
+    apply: "한국장학재단 누리집(www.kosaf.go.kr > 학자금대출 신용회복관리)에서 온라인 신청.",
+    contact: "한국장학재단(☎1599-2000, 2230, 2250)",
+    source: "2026 장애인 복지서비스 안내서 33쪽 (26번)",
+    age: ["adult"], type: ["all"], income: ["mid", "basic"]
+  },
+  {
+    id: 27, cat: "교육", tag: "역량강화",
+    name: "여성장애인 교육 지원",
+    summary: "등록 여성장애인의 사회참여와 자립 역량 강화를 위한 맞춤형 교육, 상담·사례관리, 자조모임을 지원합니다.",
+    target: "등록 여성장애인(저소득, 저학력 여성장애인 우선).",
+    support: "기초교육부터 사회참여 역량강화교육 프로그램, 상담 및 사례관리, 자조모임, 지역사회 연계 제공.",
+    limit: "교육·상담·자조모임 프로그램 제공",
+    apply: "시·도청 장애인 담당 부서 문의 후 복지관 등 수행 교육기관에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 34쪽 (27번)",
+    age: ["adult", "senior"], type: ["female"], income: ["all", "basic"]
+  },
+  {
+    id: 28, cat: "교육", tag: "무료 운전교육 · 2026확대",
+    name: "장애인 운전교육 사업",
+    summary: "운전보조기기나 수어 교육이 필요한 장애인에게 면허취득, 도로연수, 보조기기 체험 교육을 무료로 제공합니다.",
+    target: "지체·뇌병변·청각장애인(의사소견서상 영구적 장애 포함)으로 면허조건(A저신장·D·E·F·G·H·I) 부여자 또는 기초생활수급자(제1·2종 보통면허).",
+    support: "면허취득과정(시험장 방문), 도로연수교육(희망장소 방문), 운전·보조기기 상담·체험·평가 교육 전액 무료(과정당 평일 8시간, 4일 이내).",
+    limit: "운전교육 전액 무료 (과정당 8시간)",
+    apply: "국립재활원 장애예방운전지원과 전화·방문 상담 후 신청서 제출(팩스 02-901-1550 / 메일 nrc1550@korea.kr).",
+    contact: "국립재활원 장애예방운전지원과(☎02-901-1552~6)",
+    source: "2026 장애인 복지서비스 안내서 35~36쪽 (28번)",
+    age: ["adult", "senior"], type: ["phys", "sensory"], income: ["all", "basic"]
+  },
+  {
+    id: 29, cat: "교육", tag: "무료 IT교육",
+    name: "장애인 정보화교육",
+    summary: "등록장애인의 디지털 역량 강화를 위해 집합·방문 정보화교육 및 정보기기·소프트웨어 IT긴급지원을 무료 제공합니다.",
+    target: "등록장애인.",
+    support: "집합교육(컴퓨터 기초·자격증 취득, 교재·교육비 전액 무료), 강사 가정 방문교육, IT긴급지원(기기·SW 점검 및 수리 지원).",
+    limit: "정보화교육 전액 무료·방문교육",
+    apply: "AI디지털배움터 누리집(디지털배움터.kr) 온라인 신청.",
+    contact: "한국지능정보사회진흥원 정보화상담실(☎1588-2670)",
+    source: "2026 장애인 복지서비스 안내서 37쪽 (29번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 30, cat: "교육", tag: "학습콘텐츠",
+    name: "장애학생 정보격차 해소 지원",
+    summary: "특수교육대상자와 교원에게 시각장애 대체자료, 멀티미디어북, AI·실감형 디지털 학습콘텐츠를 무료 제공합니다.",
+    target: "「장애인 등에 대한 특수교육법」에 따른 특수교육대상자 및 담당 교원.",
+    support: "에듀에이블(점자·대체자료, 멀티미디어북, AR·VR·진로자료) 및 열린배움터(AI 기반 국어·수학 학습 앱 및 수업 설계 지원).",
+    limit: "점자·대체자료·AI 학습앱 지원",
+    apply: "에듀에이블(www.eduable.net) 및 열린배움터(aiclass.nise.go.kr) 사이트 접속 후 열람·이용.",
+    contact: "국립특수교육원 디지털교육지원과(☎041-537-1485)",
+    source: "2026 장애인 복지서비스 안내서 38쪽 (30번)",
+    age: ["child"], type: ["all", "sensory", "dev"], income: ["all"]
+  },
+
+  // [5] 주거 (31~32)
+  {
+    id: 31, cat: "주거", tag: "주택개조",
+    name: "장애인 주택 개조",
+    summary: "장애인의 주거 내 이동과 생활 편의를 위해 화장실 개조, 문턱 낮추기, 경사로·안전손잡이 설치를 지원합니다.",
+    target: "등록장애인 중 「장애인·고령자 등 주거약자 지원에 관한 법률 시행령」 제7조 요건을 갖춘 자가주택 소유자 및 임대주택 거주자.",
+    support: "화장실 개조, 보조손잡이, 문턱 낮추기, 싱크대 높이 조절, 주출입구 접근로(마당포장), 경사로 등 편의시설 설치(가구당 최대 380만 원).",
+    limit: "가구당 최대 380만 원 (주택 개조)",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "읍·면·동 주민센터(행정복지센터)",
+    source: "2026 장애인 복지서비스 안내서 39쪽 (31번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys", "sensory"], income: ["all"]
+  },
+  {
+    id: 32, cat: "주거", tag: "특별·우선공급",
+    name: "장애인 주택 특별(우선)공급",
+    summary: "무주택세대구성원인 등록장애인에게 공공분양·공공임대·국민임대·전세임대·다가구매입임대주택을 특별·우선 공급합니다.",
+    target: "무주택세대구성원인 등록장애인(지적·정신장애인 및 장애의 정도가 심한 뇌병변장애인의 경우 배우자 포함).",
+    support: "전용면적 85㎡ 이하 공공분양·공공임대 특별공급, 국민임대·(장기)전세임대·다가구매입임대 우선공급(다가구매입임대는 1층 우선 배정).",
+    limit: "공공분양·임대 특별·우선공급",
+    apply: "읍·면·동 주민센터(행정복지센터) 및 LH(한국토지주택공사)에 신청.",
+    contact: "LH마이홈(☎1600-1004)",
+    source: "2026 장애인 복지서비스 안내서 40쪽 (32번)",
+    age: ["adult", "senior"], type: ["all", "severe", "dev", "phys"], income: ["all", "mid", "basic"]
+  },
+
+  // [6] 생활지원 (33~58)
+  {
+    id: 33, cat: "생활지원", tag: "긴급지원",
+    name: "긴급복지 지원제도",
+    summary: "주소득자 사망·실직·중한 질병·화재 등 갑작스러운 위기상황으로 생계가 곤란한 저소득 가구에 생계·의료·주거비를 신속 지원합니다.",
+    target: "위기상황(소득상실, 중한 질병·부상, 가정폭력, 화재, 실직, 단전·체납 등)에 처한 기준 중위소득 75% 이하 및 재산·금융기준 충족 가구.",
+    support: "생계지원(4인 기준 199만 4,600원, 최대 6회), 의료지원(300만 원 이내, 최대 2회), 주거지원(대도시 4인 66만 2,500원, 최대 12회), 교육·연료·해산·장제·전기요금 지원.",
+    limit: "생계 4인 199만 원 / 의료 300만 원 이내",
+    apply: "시·군·구청, 읍·면·동 주민센터 또는 보건복지상담센터(☎129)에 구술·서면 지원요청.",
+    contact: "시·군·구청 / 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 41~42쪽 (33번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["basic", "mid"]
+  },
+  {
+    id: 34, cat: "생활지원", tag: "법률지원",
+    name: "무료 법률구조 제도",
+    summary: "경제적 어려움 등으로 법의 보호를 충분히 받지 못하는 등록장애인에게 소송 비용과 변호사 선임을 무료 지원합니다.",
+    target: "기준 중위소득 125%(4인 기준 811만 8,423원) 이하인 등록장애인.",
+    support: "소송 시 법원에 소요되는 일체의 비용 무료 지원(법률상담 및 소송대리).",
+    limit: "소송 비용 무료 (상담·소송대리)",
+    apply: "대한법률구조공단 전국 지부·출장소·지소에 유선 또는 방문 상담 후 신청.",
+    contact: "대한법률구조공단(☎132, www.klac.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 43쪽 (34번)",
+    age: ["adult", "senior"], type: ["all"], income: ["mid", "basic"]
+  },
+  {
+    id: 35, cat: "생활지원", tag: "공공후견",
+    name: "발달장애인 공공후견 지원",
+    summary: "의사결정능력 부족으로 어려움을 겪는 성인 발달장애인의 자립생활을 위해 공공후견인 선임 비용과 활동비를 지원합니다.",
+    target: "만 19세 이상 발달장애인(지적·자폐성 장애인).",
+    support: "가정법원 공공후견인 심판 청구 행정비용(건당 최대 50만 원) 및 공공후견인 활동비용(1인 20만 원, 2인 40만 원, 3인 이상 60만 원) 지원.",
+    limit: "후견 청구비 최대 50만 원 + 활동비 지원",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 44쪽 (35번)",
+    age: ["adult", "senior"], type: ["dev"], income: ["all"]
+  },
+  {
+    id: 36, cat: "생활지원", tag: "맞춤형 TV보급",
+    name: "소외계층 방송접근권 보장사업(시각·청각장애인용 TV보급)",
+    summary: "폐쇄자막, 화면해설, 한국수어 영상 확대 및 음성안내 기능을 갖춘 맞춤형 TV를 보급합니다.",
+    target: "보건복지부 등록 시각·청각장애인 또는 국가보훈부 등록 눈·귀 상이자.",
+    support: "수어영상·자막크기확대·음성안내 기능이 탑재된 시각·청각장애인용 맞춤형 TV 보급(선정 후 보급).",
+    limit: "시청각장애인용 맞춤형 TV 보급",
+    apply: "주소지 읍·면·동 행정복지센터 방문 또는 전용 누리집(tv.kcmf.or.kr) 온라인 신청.",
+    contact: "시청자미디어재단(☎1688-4596) / 읍·면·동 행정복지센터",
+    source: "2026 장애인 복지서비스 안내서 45쪽 (36번)",
+    age: ["child", "adult", "senior"], type: ["sensory"], income: ["all", "basic"]
+  },
+  {
+    id: 37, cat: "생활지원", tag: "차량연료",
+    name: "승용자동차 LPG 연료 사용 허용",
+    summary: "장애인 본인 또는 세대를 같이하는 보호자 명의의 승용자동차 1대에 대해 LPG 연료 사용을 허용합니다.",
+    target: "등록장애인 본인, 주민등록상 거주를 같이하는 보호자(배우자·직계존비속·형제자매 등) 1인과 공동명의 또는 보호자 단독명의 등록 승용차 1대.",
+    support: "LPG 연료 사용 승용차 신규 구입·등록 또는 기존 휘발유 차량 구조 변경 허용(사망 시 상속인 사용 허용).",
+    limit: "LPG 승용차 사용 허용",
+    apply: "시·군·구청 차량등록 담당부서에 신청.",
+    contact: "산업통상부 콜센터(☎1577-0900)",
+    source: "2026 장애인 복지서비스 안내서 46쪽 (37번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 38, cat: "생활지원", tag: "현금급여",
+    name: "장애수당",
+    summary: "저소득 경증장애인의 생활 안정과 추가 비용 보전을 위해 매월 장애수당을 지급합니다.",
+    target: "18세 이상의 장애인연금법상 중증장애인에 해당하지 않는 등록장애인(경증장애인) 중 기초생활수급자 또는 차상위계층.",
+    support: "생계·의료·주거·교육급여 수급자 및 차상위계층: 월 6만 원 / 보장시설수급자(생계·의료): 월 3만 원 지급.",
+    limit: "월 6만 원 (보장시설 월 3만 원)",
+    apply: "전국 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청(압류방지전용통장 개설 가능).",
+    contact: "전국 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 47쪽 (38번)",
+    age: ["adult", "senior"], type: ["mild"], income: ["basic"]
+  },
+  {
+    id: 39, cat: "생활지원", tag: "거주시설",
+    name: "장애인 거주시설 이용",
+    summary: "가정에서 생활하기 어려운 장애인에게 유형별·중증·단기·공동생활가정 등 거주시설에서 요양·보호 서비스를 제공합니다.",
+    target: "우선입소: 기초생활수급자 및 부양자가 없거나 부양받을 수 없는 자로 서비스지원 종합조사 기능제한(X1) 기준 충족자(단기·공동생활가정·영유아시설은 점수 무관).",
+    support: "장애유형별 거주시설, 중증장애인 거주시설, 장애영유아 거주시설, 공동생활가정, 단기보호시설 입소 및 요양·보호 서비스.",
+    limit: "거주시설 입소 및 요양·보호",
+    apply: "읍·면·동 주민센터에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 48쪽 (39번)",
+    age: ["child", "adult", "senior"], type: ["all", "severe"], income: ["basic", "all"]
+  },
+  {
+    id: 40, cat: "생활지원", tag: "보험료 경감",
+    name: "장애인 건강보험료 경감",
+    summary: "건강보험 지역가입자인 등록장애인 세대의 자동차분 보험료를 면제하고 산출보험료 및 장기요양보험료를 경감합니다.",
+    target: "건강보험 지역가입자인 등록장애인(산출보험료 경감은 소득월액 30만 원 이하·재산 1억 3,500만 원 이하 세대).",
+    support: "자동차분 건강보험료 전액 면제, 산출보험료 경감(심한 장애 30%·심하지 않은 장애 20%), 심한 장애인 장기요양보험료 30% 감면.",
+    limit: "자동차분 면제·보험료 20~30% 경감",
+    apply: "국민건강보험공단 지사에 문의 후 신청.",
+    contact: "국민건강보험공단(☎1577-1000)",
+    source: "2026 장애인 복지서비스 안내서 49쪽 (40번)",
+    age: ["child", "adult", "senior"], type: ["all", "severe", "mild"], income: ["all", "basic"]
+  },
+  {
+    id: 41, cat: "생활지원", tag: "장애인등록",
+    name: "장애인 등록신청",
+    summary: "일상·사회생활에 상당한 제약을 받는 사람이 장애인등록증(복지카드)을 발급받아 각종 국가·지자체 복지서비스를 이용하도록 합니다.",
+    target: "지체·뇌병변·시각·청각·언어·지적·자폐성·정신·신장·심장·호흡기·간·안면·장루요루·뇌전증 장애 등으로 오랫동안 제약을 받는 사람.",
+    support: "장애정도 심사 및 결정 후 장애인등록증(복지카드) 발급 및 각종 복지서비스 연계.",
+    limit: "장애인등록증(복지카드) 발급",
+    apply: "의료기관에서 장애정도 심사용 진단서·구비서류 발급 후 거주지 읍·면·동 주민센터에 신청.",
+    contact: "주소지 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 50쪽 (41번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 42, cat: "생활지원", tag: "보조기기 급여",
+    name: "장애인 보조기기 급여",
+    summary: "건강보험 및 의료급여 대상 등록장애인이 휠체어·보청기·의료용스쿠터 등 보조기기를 구입할 때 구입비를 지원합니다.",
+    target: "건강보험 대상자 또는 의료급여 수급권자인 등록장애인.",
+    support: "수동·전동휠체어, 의료용스쿠터, 자세보조용구, 보청기, 욕창예방방석·매트리스, 의지·보조기 등 기준액·고시액·실구입액 중 최저가의 90%(의료급여 100%) 지원.",
+    limit: "보조기기 구입비의 90% (의료급여 100%)",
+    apply: "건강보험 대상자는 국민건강보험공단, 의료급여 수급권자는 시·군·구 또는 읍·면·동 주민센터 신청.",
+    contact: "국민건강보험공단(☎1577-1000) / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 51쪽 (42번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys", "sensory"], income: ["all", "basic"]
+  },
+  {
+    id: 43, cat: "생활지원", tag: "보조기기 무료교부",
+    name: "장애인 보조기기 교부",
+    summary: "저소득 등록장애인의 일상생활 편의를 위해 독서확대기·진동시계·보행차·목욕의자·경사로 등 46개 품목을 무료 교부합니다.",
+    target: "기초생활수급자(생계·의료·주거·교육) 및 차상위계층인 지체·뇌병변·시각·청각·심장·호흡·언어·자폐성·지적 장애인.",
+    support: "장애유형별 46개 품목(음성유도장치, 독서확대기, 진동시계, 소리증폭기, 보행차, 목욕의자, 경사로, 대화용장치 등) 지원 금액 내 무료 교부.",
+    limit: "46개 품목 무료 교부",
+    apply: "주소지 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "장애인보조기기센터(☎1670-5529) / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 52쪽 (43번)",
+    age: ["child", "adult", "senior"], type: ["phys", "sensory", "dev"], income: ["basic"]
+  },
+  {
+    id: 44, cat: "생활지원", tag: "세제혜택",
+    name: "장애인 상속세 상속공제",
+    summary: "장애인이 재산을 상속받아 상속세를 납부할 때 성별·연령별 기대여명 연수에 1천만 원을 곱한 금액을 상속세 과세가액에서 공제합니다.",
+    target: "등록장애인(근로능력 없는 국가유공 상이자 및 항시 치료를 요하는 중증환자 포함).",
+    support: "상속개시일 현재 통계청 고시 성별·연령별 기대여명 연수 × 1,000만 원을 상속세 과세가액에서 공제.",
+    limit: "기대여명 연수 × 1,000만 원 공제",
+    apply: "상속개시일이 속하는 달의 말일부터 6개월 이내 관할 세무서에 신고.",
+    contact: "국세상담센터(☎126)",
+    source: "2026 장애인 복지서비스 안내서 53쪽 (44번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 45, cat: "생활지원", tag: "종합조사",
+    name: "장애인 서비스지원 종합조사 신청",
+    summary: "장애인의 기능상태와 사회활동·가구환경을 종합 평가하여 활동지원·거주시설·보조기기·주간활동 등 꼭 필요한 서비스를 연계합니다.",
+    target: "등록장애인.",
+    support: "서비스지원 종합조사(국민연금공단 방문 평가)를 통한 일상생활지원(활동지원·거주시설·보조기기·주간활동·최중증통합돌봄·응급안전) 및 이동지원 대상 선정.",
+    limit: "활동지원·주간활동 등 대상 선정 조사",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "주소지 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 54쪽 (45번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 46, cat: "생활지원", tag: "주차표지",
+    name: "장애인 자동차 표지 발급",
+    summary: "보행상 장애가 있는 장애인이 탑승한 차량이 장애인전용 주차구역을 이용할 수 있도록 장애인 자동차 표지를 발급합니다.",
+    target: "장애인 본인 또는 주민등록상 거주를 같이하는 보호자(배우자·직계존비속·형제자매 등) 명의 등록 자동차 1대, 장애인복지시설·단체 명의 자동차.",
+    support: "보행상 장애 여부에 따라 장애인전용 주차구역 이용 가능 표지 발급(장애인 탑승 시에만 효력 인정).",
+    limit: "장애인전용 주차구역 이용 표지",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 55쪽 (46번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys"], income: ["all"]
+  },
+  {
+    id: 47, cat: "생활지원", tag: "저금리 융자",
+    name: "장애인 자립자금 대여",
+    summary: "생업·출퇴근 차량 구입·취업훈련·보조기구 구입·의료비 등 자립에 필요한 자금을 연 2% 고정 저금리로 대여합니다.",
+    target: "소득인정액이 기준 중위소득 50% 초과 100% 이하인 가구의 만 19세 이상 등록장애인.",
+    support: "고정금리 연 2% 대출(5년 거치 5년 분할상환): 무보증 대출 1,200만 원 이내 / 담보 대출 5,000만 원 이내(생업자금, 출퇴근 차량, 훈련비, 의료비 등 목적).",
+    limit: "연 2% 대출 (무보증 1,200만 원 이내)",
+    apply: "주소지 읍·면·동 주민센터 또는 복지로(www.bokjiro.go.kr) 신청 → 시·군·구 융자추천 통지 후 KB국민은행 방문 신청.",
+    contact: "주소지 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 56쪽 (47번)",
+    age: ["adult", "senior"], type: ["all"], income: ["mid"]
+  },
+  {
+    id: 48, cat: "생활지원", tag: "자동차 세제감면",
+    name: "장애인 전용 승용자동차에 대한 개별소비세 면제",
+    summary: "심한 장애인이 본인 명의 또는 세대를 함께하는 가족과 공동명의로 승용차를 구입할 때 개별소비세를 면제합니다.",
+    target: "장애의 정도가 심한 장애인 본인 명의 또는 주민등록표상 세대를 함께하는 배우자·직계존비속·형제자매·직계비속의 배우자와 공동명의 구입 승용자동차.",
+    support: "승용자동차에 대한 개별소비세 면제(장애인 1명당 1대 한정, 최대 500만 원 한도).",
+    limit: "개별소비세 면제 (최대 500만 원)",
+    apply: "신차 구매 시 자동차 판매 대리점 또는 영업소 등에 신청.",
+    contact: "국세상담센터(☎126)",
+    source: "2026 장애인 복지서비스 안내서 57쪽 (48번)",
+    age: ["child", "adult", "senior"], type: ["severe"], income: ["all"]
+  },
+  {
+    id: 49, cat: "생활지원", tag: "세제혜택",
+    name: "장애인보조기기 부가가치세 영세율 적용",
+    summary: "등록장애인이 의수족·휠체어·보청기 등 장애인보조기기를 구입할 때 부가가치세(10%)를 면제(0%)합니다.",
+    target: "등록장애인.",
+    support: "의수족, 휠체어, 보청기 등 장애인보조기기에 대한 부가가치세 부과율 0% 적용.",
+    limit: "보조기기 부가가치세 0%",
+    apply: "별도 신청 없이 구입 시 영세율 자동 적용.",
+    contact: "국세상담센터(☎126)",
+    source: "2026 장애인 복지서비스 안내서 58쪽 (49번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys", "sensory"], income: ["all"]
+  },
+  {
+    id: 50, cat: "생활지원", tag: "현금급여",
+    name: "장애인연금",
+    summary: "근로능력 상실·감소로 생활이 어려운 중증장애인에게 기초급여와 부가급여를 매월 지급하여 소득과 추가비용을 보전합니다.",
+    target: "만 18세 이상 장애인연금법상 중증장애인 중 본인과 배우자 소득인정액이 선정기준액(단독 140만 원, 부부 224만 원) 이하인 자.",
+    support: "18~64세: 생계·의료 월 43만 9,700원(기초 349,700+부가 90,000) / 주거·교육·차상위 월 42만 9,700원 / 차상위 초과 월 37만 9,700원(65세 이상은 부가급여 지급 및 기초연금 연계).",
+    limit: "월 37만 9,700원~43만 9,700원",
+    apply: "전국 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "전국 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 59쪽 (50번)",
+    age: ["adult", "senior"], type: ["severe"], income: ["basic", "mid"]
+  },
+  {
+    id: 51, cat: "생활지원", tag: "자동차 세제감면",
+    name: "장애인용 자동차에 대한 지방세 감면",
+    summary: "심한 장애인이 보철용·생업활동용으로 취득하는 자동차 1대에 대해 취득세와 자동차세를 감면합니다.",
+    target: "장애의 정도가 심한 장애인 본인(시각장애 기준은 지자체 조례 감면) 또는 세대를 함께하는 보호자와 공동명의 등록 차량 1대.",
+    support: "배기량 2,000cc 이하 승용차, 7~10인승 승용차, 15인승 이하 승합차, 1톤 이하 화물차, 250cc 이하 이륜차의 취득세 및 자동차세 면제.",
+    limit: "취득세·자동차세 면제",
+    apply: "시·군·구청 세무(재무)과에 문의 후 신청.",
+    contact: "행정안전부(☎044-205-3859, 3862)",
+    source: "2026 장애인 복지서비스 안내서 60쪽 (51번)",
+    age: ["child", "adult", "senior"], type: ["severe"], income: ["all"]
+  },
+  {
+    id: 52, cat: "생활지원", tag: "공공요금·교통·통신 할인",
+    name: "장애인을 위한 요금감면제도",
+    summary: "TV수신료, 통신요금, 철도·지하철·항공·고속도로 통행료, 전기·도시가스·상하수도, 국공립 문화시설 이용료를 감면합니다.",
+    target: "등록장애인(항목별로 장애정도 및 자가운전·탑승 여부에 따라 감면율 차등).",
+    support: "TV수신료 면제(시청각), 이동전화·인터넷 30~35% 감면, 지하철·공영버스 무료, 철도·국내선항공·여객선·고속도로 통행료 30~50% 감면, 전기·가스·수도요금 감면, 고궁·박물관 무료 및 공공체육·공연장 50% 감면.",
+    limit: "통신·교통·공공요금 감면 (30~50%)",
+    apply: "통신사·한전ON·도시가스사·주민센터·복지로·정부24 신청 또는 이용 시 장애인등록증(복지카드) 제시.",
+    contact: "보건복지상담센터(☎129) / 한국도로공사(☎1588-2504) / 한전(☎123)",
+    source: "2026 장애인 복지서비스 안내서 61~62쪽 (52번)",
+    age: ["child", "adult", "senior"], type: ["all", "severe", "mild", "sensory"], income: ["all"]
+  },
+  {
+    id: 53, cat: "생활지원", tag: "심사비용 지원",
+    name: "장애정도 심사 검사비 지원",
+    summary: "신규 장애인 등록 또는 재판정을 받는 기초생활수급자·차상위계층에게 장애정도 심사용 검사 실비를 지원합니다.",
+    target: "신규 장애인 등록 신청 기초생활수급자 및 기존 등록장애인 중 재판정을 실시하는 기초생활수급자·차상위계층(조정·이의신청 제외).",
+    support: "장애정도 심사 관련 검사 실비 지원(최대 10만 원 한도, 미해당 판정 시에도 지원).",
+    limit: "검사비 실비 (최대 10만 원)",
+    apply: "장애인 등록 및 서비스 신청서, 영수증을 지참하여 읍·면·동 주민센터에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 63쪽 (53번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["basic"]
+  },
+  {
+    id: 54, cat: "생활지원", tag: "진단서 비용 지원",
+    name: "장애정도 심사용 진단서 발급비 지원",
+    summary: "신규 등록 또는 재판정을 받는 기초생활수급자·차상위계층에게 장애정도 심사용 진단서 발급 비용을 전액 지원합니다.",
+    target: "신규 장애인 등록 신청 기초생활수급자 및 기존 등록장애인 중 재판정을 실시하는 기초생활수급자·차상위계층.",
+    support: "장애정도 심사용 진단서 발급 비용 전액 지급(기준 비용보다 영수액이 적은 경우 영수액 지원, 미해당 결정 시에도 지원).",
+    limit: "진단서 발급비 전액 지원",
+    apply: "장애인 등록 및 서비스 신청서, 영수증 지참 후 읍·면·동 주민센터에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 64쪽 (54번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["basic"]
+  },
+  {
+    id: 55, cat: "생활지원", tag: "IT 보조기기",
+    name: "정보통신 보조기기 보급",
+    summary: "점자정보단말기, 화면낭독SW, 특수마우스·키보드, 영상전화기 등 정보통신 보조기기 제품가격의 80~90%를 지원합니다.",
+    target: "등록장애인 및 상이등급 판정을 받은 국가유공자.",
+    support: "정보통신 보조기기 제품가격의 80% 정부지원(본인부담 20%, 기초생활수급자·차상위는 본인부담금의 50% 추가 지원으로 총 90% 지원).",
+    limit: "제품가격의 80% (수급자 90%)",
+    apply: "정보통신 보조기기 보급사업 누리집(www.at4u.or.kr) 또는 지자체 접수처 신청.",
+    contact: "정보통신 보조기기 상담전화(☎1588-2670)",
+    source: "2026 장애인 복지서비스 안내서 65쪽 (55번)",
+    age: ["child", "adult", "senior"], type: ["all", "sensory", "phys"], income: ["all", "basic"]
+  },
+  {
+    id: 56, cat: "생활지원", tag: "세제혜택",
+    name: "증여세 과세가액 불산입",
+    summary: "장애인이 증여받은 재산을 신탁업자에게 신탁해 그 이익을 지급받는 경우 최고 5억 원까지 증여세 과세가액에 포함하지 않습니다.",
+    target: "등록장애인(근로능력 없는 국가유공 상이자 및 항시 치료를 요하는 중증환자 포함).",
+    support: "증여받은 재산을 신탁업자에게 신탁하여 이익을 지급받는 경우 최고 5억 원까지 증여세 과세가액 불산입.",
+    limit: "증여세 과세가액 최고 5억 원 불산입",
+    apply: "증여받은 달의 말일부터 3개월 이내 관할 세무서에 신고.",
+    contact: "국세상담센터(☎126)",
+    source: "2026 장애인 복지서비스 안내서 66쪽 (56번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 57, cat: "생활지원", tag: "가전구매 지원",
+    name: "전기요금 복지할인 대상 취약계층 고효율가전 구매지원",
+    summary: "전기요금 복지할인을 받는 심한 장애인·기초수급자 등이 에너지효율 1등급 가전제품 구매 시 구매 금액의 일부를 환급받습니다.",
+    target: "전기요금 복지할인을 받고 있는 장애의 정도가 심한 장애인(1~3급), 기초생활수급자, 차상위계층, 국가유공자(1~3급) 등.",
+    support: "에너지효율등급 1등급 가전제품 11종(냉장고, 세탁기, 에어컨, TV 등) 구매 시 구매 금액의 15~30% 지원(가구당 30만 원 한도).",
+    limit: "구매액 15~30% (가구당 30만 원 한도)",
+    apply: "전기요금 복지할인 선신청 후 한전 에너지마켓플레이스(https://en-ter.co.kr) 온라인 신청.",
+    contact: "한국전력 고효율가전 고객센터(☎1551-1212)",
+    source: "2026 장애인 복지서비스 안내서 67쪽 (57번)",
+    age: ["adult", "senior"], type: ["severe"], income: ["all", "basic"]
+  },
+  {
+    id: 58, cat: "생활지원", tag: "가사·간병 바우처",
+    name: "가사·간병 방문 지원사업",
+    summary: "신체적·정신적 이유로 원활한 일상생활과 사회활동이 어려운 저소득 취약계층에게 가사·간병 방문 바우처를 지원합니다.",
+    target: "만 65세 미만 기준 중위소득 70% 이하 계층 중 장애 정도가 심한 장애인·중증질환자·희귀난치성 질환자, 한부모·조손가정, 의료급여 장기입원 퇴원자.",
+    support: "월 일정 시간 가사(청소·식사·세탁) 및 간병(체위변경·위생·외출동행) 서비스 바우처 지원(자격 결정일로부터 1년, 재판정 시 연장).",
+    limit: "가사·간병 방문 바우처 지원",
+    apply: "읍·면·동 주민센터(행정복지센터)에 신청.",
+    contact: "관할 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 68쪽 (58번)",
+    age: ["adult"], type: ["severe"], income: ["mid", "basic"]
+  },
+
+  // [7] 돌봄(안전·활동지원) (59~71)
+  {
+    id: 59, cat: "돌봄(안전·활동지원)", tag: "바우처",
+    name: "성인 발달장애인 주간활동 서비스",
+    summary: "성인 발달장애인이 낮 시간 동안 지역사회 다양한 기관·장소에서 동료와 함께 의미 있는 활동을 보내도록 바우처를 제공합니다.",
+    target: "18세 이상 성인 발달장애인(지적·자폐성).",
+    support: "월 132시간(기본형) 또는 월 176시간(확장형)의 주간활동서비스 바우처 제공.",
+    limit: "기본 월 132시간 / 확장 월 176시간",
+    apply: "거주지 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "보건복지상담센터(☎129) / 중앙발달장애인지원센터(☎02-3433-0743)",
+    source: "2026 장애인 복지서비스 안내서 69쪽 (59번)",
+    age: ["adult", "senior"], type: ["dev"], income: ["all"]
+  },
+  {
+    id: 60, cat: "돌봄(안전·활동지원)", tag: "수어통역",
+    name: "수어통역센터",
+    summary: "청각·언어장애인이 관공서, 법률·의료기관 등을 이용할 때 출장 수어통역과 고충상담을 무료로 지원합니다.",
+    target: "언어, 청각 장애인(및 일반인 수어교육 희망자).",
+    support: "관공서·법률·의료기관 등 이용 시 출장 수어통역 지원, 청각·언어장애인 고충상담, 일반인 수어교육 제공.",
+    limit: "출장 수어통역·상담·수어교육",
+    apply: "지역별 수어통역센터에 신청.",
+    contact: "한국농아인협회(☎02-461-2261)",
+    source: "2026 장애인 복지서비스 안내서 70쪽 (60번)",
+    age: ["child", "adult", "senior"], type: ["sensory"], income: ["all"]
+  },
+  {
+    id: 61, cat: "돌봄(안전·활동지원)", tag: "가사도우미",
+    name: "여성장애인 가사도우미 파견",
+    summary: "저소득 가정의 등록 여성장애인에게 산전·산후관리, 자녀양육, 가사활동을 돕는 가사도우미를 파견합니다.",
+    target: "저소득 가정의 등록 여성장애인.",
+    support: "여성장애인의 산전·산후관리, 자녀양육, 가사활동 등을 지원하기 위한 가사도우미 파견.",
+    limit: "산전·산후·양육·가사 도우미 파견",
+    apply: "시·군·구청에 문의 후 수행기관에 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 71쪽 (61번)",
+    age: ["adult", "senior"], type: ["female"], income: ["basic"]
+  },
+  {
+    id: 62, cat: "돌봄(안전·활동지원)", tag: "종합복지시설",
+    name: "장애인 복지관",
+    summary: "지역사회 장애인과 가족에게 상담, 의료재활, 직업재활, 사회생활 적응지도, 사회교육 등 종합 복지서비스를 제공합니다.",
+    target: "등록장애인 및 가족(장애인복지관 주소지 관내 주민 우선지원).",
+    support: "상담, 기능향상·의료재활, 직업재활, 평생교육·사회적응지도, 가족지원 등 종합복지서비스 제공.",
+    limit: "상담·재활·직업재활 종합복지서비스",
+    apply: "해당 지역 장애인복지관 내방 및 전화 등으로 이용 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 72쪽 (62번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 63, cat: "돌봄(안전·활동지원)", tag: "이동지원 차량",
+    name: "장애인 생활이동지원센터",
+    summary: "이동에 제약이 있는 장애인의 민원업무, 출퇴근, 장보기, 병원 이용 등 외출과 안내를 위한 차량운행을 지원합니다.",
+    target: "등록장애인.",
+    support: "민원업무 보조, 직장 출퇴근, 시장보기, 외출보조 및 병원 이용보조 등 각종 이동서비스 및 안내를 위한 차량운행 지원.",
+    limit: "이동지원·차량운행 서비스",
+    apply: "해당 지역 장애인 생활이동지원센터에 전화·방문 신청.",
+    contact: "각 시·도(시·군·구) 장애인생활이동지원센터",
+    source: "2026 장애인 복지서비스 안내서 73쪽 (63번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys", "sensory"], income: ["all"]
+  },
+  {
+    id: 64, cat: "돌봄(안전·활동지원)", tag: "특화재활·보조견",
+    name: "장애인 재활지원 사업",
+    summary: "척수장애인 재활훈련, 중도시각장애인 재활, 시각장애인 음악재활센터, 시각·청각·지체 장애인보조견 보급을 지원합니다.",
+    target: "등록장애인(척수장애인, 중도실명 시각장애인, 시각·청각·지체 장애인 등).",
+    support: "척수장애인 사회복귀훈련·동료상담, 중도시각장애인 맞춤형 재활교육, 점자악보·음악재활, 장애인보조견 보급 지원.",
+    limit: "사회복귀훈련·재활교육·보조견 보급",
+    apply: "시·군·구청 문의 후 각 분야 장애인재활 프로그램 운영기관에 신청.",
+    contact: "보건복지상담센터(☎129) / 한국시각장애인연합회(☎02-799-1000) / 한국척수장애인협회(☎02-786-8483) / 한국장애인도우미견협회(☎031-691-7782)",
+    source: "2026 장애인 복지서비스 안내서 74쪽 (64번)",
+    age: ["child", "adult", "senior"], type: ["phys", "sensory"], income: ["all"]
+  },
+  {
+    id: 65, cat: "돌봄(안전·활동지원)", tag: "주간보호",
+    name: "장애인 주간 보호시설",
+    summary: "낮 시간 동안 장애인을 안전하게 보호하고 재활치료, 교육, 여행·견학·취미생활 기회를 제공하여 가족의 돌봄 부담을 줄입니다.",
+    target: "등록장애인(주간보호시설 주소지 관내 주민 우선지원).",
+    support: "낮 시간 동안 보호, 재활치료 및 교육, 여행·견학·취미생활 등 다양한 프로그램 제공.",
+    limit: "낮 시간 보호·재활·프로그램 제공",
+    apply: "해당 지역 장애인 주간보호시설 방문하여 이용 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 75쪽 (65번)",
+    age: ["child", "adult", "senior"], type: ["all", "dev", "severe"], income: ["all"]
+  },
+  {
+    id: 66, cat: "돌봄(안전·활동지원)", tag: "생활체육",
+    name: "장애인 체육시설",
+    summary: "장애인의 체력 증진과 신체기능 회복, 건전한 여가생활을 위해 맞춤형 스포츠·생활체육 활동을 지원합니다.",
+    target: "등록장애인 등.",
+    support: "장애인 전용·우선 체육시설 이용 및 체력증진·신체기능 회복을 위한 스포츠 활동 지원.",
+    limit: "전용·우선 체육시설 이용",
+    apply: "해당 지역 장애인 체육시설(반다비체육센터 등)에 이용 신청.",
+    contact: "보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 76쪽 (66번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 67, cat: "돌봄(안전·활동지원)", tag: "핵심 바우처",
+    name: "장애인 활동지원",
+    summary: "일상생활과 사회활동이 어려운 장애인에게 활동보조(신체·가사·사회활동), 방문간호, 방문목욕 바우처를 제공합니다.",
+    target: "만 6세~만 65세 미만 등록장애인 중 서비스지원 종합조사 결과 활동지원등급(1~15등급, 종합점수 42점 이상) 판정을 받은 사람(소득 무관 신청 가능).",
+    support: "활동지원급여 월 104만 원~829만 3,000원(1~15등급) 및 특별지원급여(출산 138.5만 원, 자립준비·보호자 일시부재 34.9만 원). 65세 이후 노인장기요양 전환 시 급여감소분 보전 지원.",
+    limit: "월 104만 원~829만 3,000원 (1~15등급)",
+    apply: "읍·면·동 주민센터 또는 국민연금공단 지사에 상담 후 신청.",
+    contact: "국민연금공단(☎1355) / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 77쪽 (67번)",
+    age: ["child", "adult", "senior"], type: ["all", "severe", "phys", "sensory", "dev"], income: ["all"]
+  },
+  {
+    id: 68, cat: "돌봄(안전·활동지원)", tag: "보건소 재활",
+    name: "지역사회 중심 재활사업",
+    summary: "거주지 관할 보건소에서 조기적응프로그램, 만성질환·통증관리, 재활운동교육, 2차 장애예방교육 등을 제공합니다.",
+    target: "관할 시·도 내 거주 장애인 또는 손상·질병 발생 후 일정 기간 내 장애인이 될 것으로 예상되는 자.",
+    support: "조기적응프로그램, 건강관리(통증·만성질환 관리), 재활훈련(재활운동·2차 장애예방교육), 의료기관 자원연계 서비스.",
+    limit: "조기적응·건강관리·재활훈련",
+    apply: "주소지 관할 보건소에 신청.",
+    contact: "거주지 보건소 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 78쪽 (68번)",
+    age: ["child", "adult", "senior"], type: ["all", "phys"], income: ["all"]
+  },
+  {
+    id: 69, cat: "돌봄(안전·활동지원)", tag: "바우처",
+    name: "청소년 발달장애인 방과후활동서비스",
+    summary: "청소년 발달장애 학생에게 방과 후 안전한 돌봄과 취미·여가·자립 활동을 지원하여 가족의 돌봄 부담을 경감합니다.",
+    target: "6세 이상~18세 미만 청소년 발달장애인(지적·자폐성).",
+    support: "월 66시간 방과후활동서비스 바우처 제공.",
+    limit: "월 66시간 (방과후 돌봄·여가)",
+    apply: "거주지 읍·면·동 주민센터 방문 또는 복지로(www.bokjiro.go.kr) 온라인 신청.",
+    contact: "보건복지상담센터(☎129) / 중앙발달장애인지원센터(☎02-3433-0743)",
+    source: "2026 장애인 복지서비스 안내서 79쪽 (69번)",
+    age: ["child"], type: ["dev"], income: ["all"]
+  },
+  {
+    id: 70, cat: "돌봄(안전·활동지원)", tag: "문화·예술 공모",
+    name: "장애인 문화·예술 지원",
+    summary: "예비 장애예술인과 장애예술인(단체)의 창·제작 활동, 교류, 향유, 유통 및 확산을 공모를 통해 지원합니다.",
+    target: "예비 장애예술인(단체), 장애예술인(단체), 비장애예술인(단체).",
+    support: "장애예술 활성화 지원사업 공모(창·제작 활동, 교류활동, 향유활동, 유통·확산, 장애예술 첫 지원사업 등).",
+    limit: "장애예술 활동 공모사업 지원",
+    apply: "국가문화예술지원시스템(www.ncas.or.kr)을 통한 온라인 지원신청 접수.",
+    contact: "한국장애인문화예술원(☎02-760-9725, 9713, 9753)",
+    source: "2026 장애인 복지서비스 안내서 80쪽 (70번)",
+    age: ["child", "adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 71, cat: "돌봄(안전·활동지원)", tag: "고용전환 수당",
+    name: "근로장애인 전환지원",
+    summary: "장애인직업재활시설 내 최저임금 적용제외 인가 근로자가 최저임금 이상 일반 사업장으로 전환 취업하도록 촉진·성공수당을 지원합니다.",
+    target: "최저임금 적용제외 인가 근로자가 근무하는 장애인직업재활시설 및 정신재활시설 근로자.",
+    support: "전환 취업 지원 프로그램 제공, 월 최대 30만 원 고용전환촉진수당, 전환 취업 후 3개월 근속 시 최대 100만 원 전환성공수당 지원.",
+    limit: "월 최대 30만 원 + 성공수당 최대 100만 원",
+    apply: "한국장애인고용공단 지역본부(지사)로 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 81쪽 (71번)",
+    age: ["adult"], type: ["all", "severe", "dev"], income: ["all"]
+  },
+
+  // [8] 고용 (72~90)
+  {
+    id: 72, cat: "고용", tag: "작업용 기기",
+    name: "보조공학기기 지원",
+    summary: "장애인 근로자·공무원 및 장애인을 고용한 사업주에게 직무 수행에 필요한 작업용 보조공학기기를 구입·대여 지원합니다.",
+    target: "장애인근로자, 장애인공무원, 장애인을 고용한(고용하려는) 사업주, 상시근로자 4인 이하 장애인 사업주.",
+    support: "장애인 1인당 1,500만 원(중증장애인 2,000만 원) 한도 내 기기 구입·대여비의 90~95% 지원(기초생활수급자·차상위계층 100% 지원).",
+    limit: "1인당 최대 1,500만 원 (중증 2,000만 원)",
+    apply: "근무지 관할 한국장애인고용공단 지역본부(지사)로 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 82쪽 (72번)",
+    age: ["adult", "senior"], type: ["all", "severe", "phys", "sensory", "employer"], income: ["all", "basic"]
+  },
+  {
+    id: 73, cat: "고용", tag: "사업주 지원",
+    name: "장애인고용장려금 지원",
+    summary: "의무고용률(민간 3.1%, 공공 3.8%)을 초과하여 장애인을 고용한 사업주에게 초과 인원 1인당 매월 장려금을 지급합니다.",
+    target: "월별 상시근로자의 3.1%(공공기관·지방공기업 3.8%)를 초과해 고용보험 가입 장애인을 고용한 사업주.",
+    support: "의무고용률 초과 인원 1인당 월 35만~90만 원 지급(경증 남성 35만·여성 50만 / 중증 남성 70만·여성 90만 원, 월임금 60% 비교 낮은 단가).",
+    limit: "1인당 월 35만~90만 원",
+    apply: "한국장애인고용공단 지역본부(지사) 또는 e신고서비스 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 83쪽 (73번)",
+    age: ["adult"], type: ["employer"], income: ["all"]
+  },
+  {
+    id: 74, cat: "고용", tag: "직장 내 지원",
+    name: "장애인 근로지원인",
+    summary: "핵심 직무 능력을 보유한 중증장애인 근로자가 서류대독, 물품이동, 의사소통 등 부수 업무를 수행하도록 근로지원인을 배치합니다.",
+    target: "중증장애인 근로자(장애인공무원 포함).",
+    support: "근로지원인 지원단가 시간당 10,320원(수어통역·점역교정·속기 근로지원인 12,384원) 지원, 본인 자부담 시간당 300원.",
+    limit: "시간당 10,320원 (본인 300원)",
+    apply: "한국장애인고용공단 지역본부 및 지사에 근로지원인 서비스 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 84쪽 (74번)",
+    age: ["adult", "senior"], type: ["severe", "phys", "sensory", "dev"], income: ["all"]
+  },
+  {
+    id: 75, cat: "고용", tag: "공공일자리",
+    name: "장애인 일자리 지원",
+    summary: "미취업 등록장애인에게 행정보조, 복지일자리, 시각장애인 안마사 파견, 발달장애인 요양보호사 보조 등 공공일자리를 제공합니다.",
+    target: "만 18세 이상 미취업 등록장애인(안마사 파견은 안마사 자격 시각장애인, 요양보호사 보조는 발달장애인).",
+    support: "일반형 전일제(주 40시간, 월 215만 6,880원), 시간제(주 20시간, 월 107만 8,440원), 복지일자리(월 56시간, 57만 7,920원), 안마사·요양보호사 보조(주 25시간, 월 135만 1,920원).",
+    limit: "전일제 월 215만 원 / 시간제 월 107만 원",
+    apply: "시·군·구청 장애인 일자리사업 담당과에 신청(매년 11~12월 다음 연도 참여자 모집).",
+    contact: "주소지 읍·면·동 주민센터 / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 85쪽 (75번)",
+    age: ["adult", "senior"], type: ["all", "sensory", "dev"], income: ["all", "basic"]
+  },
+  {
+    id: 76, cat: "고용", tag: "직업훈련·수당",
+    name: "장애인 직업능력개발 운영(훈련수당)",
+    summary: "장애인 전용 훈련기관에서 직업능력개발훈련을 받는 장애인에게 훈련참여수당, 교통비, 식비를 지급합니다.",
+    target: "만 15세 이상으로 직업능력개발훈련을 희망·필요로 하는 장애인(취업성공패키지 참여자는 만 18세 이상 1단계 이수자).",
+    support: "훈련참여수당 월 최대 20만 원(취성패 연계 월 28만 4,000원), 통학 교통비 월 최대 5만 원, 식비 월 최대 6만 6,000원(3,300원/일) 지급.",
+    limit: "훈련수당 월 최대 20만 원 + 교통·식비",
+    apply: "한국장애인고용공단 지역본부(지사) 및 직업능력개발원·디지털훈련센터·발달장애인훈련센터 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 86쪽 (76번)",
+    age: ["child", "adult"], type: ["all", "dev"], income: ["all"]
+  },
+  {
+    id: 77, cat: "고용", tag: "보호고용·훈련",
+    name: "장애인직업재활시설 이용",
+    summary: "일반 작업환경에서 일하기 어려운 장애인이 근로사업장, 보호작업장, 직업적응훈련시설에서 직업훈련과 근로생활을 하도록 지원합니다.",
+    target: "「장애인복지법」 제2조에 따른 등록장애인.",
+    support: "근로사업장(근로계약·최저임금 이상 노력), 보호작업장(근로기회 및 임금 지급), 직업적응훈련시설(작업능력이 극히 낮은 장애인 직업적응훈련) 이용.",
+    limit: "근로사업장·보호작업장 이용",
+    apply: "이용을 원하는 장애인 직업재활시설에 전화 또는 방문 신청.",
+    contact: "해당 주소지 시·군·구청 장애인 직업재활시설 담당 부서 / 각 시설",
+    source: "2026 장애인 복지서비스 안내서 87쪽 (77번)",
+    age: ["adult", "senior"], type: ["all", "severe", "dev"], income: ["all"]
+  },
+  {
+    id: 78, cat: "고용", tag: "창업교육·자금",
+    name: "장애인 창업육성",
+    summary: "장애인 예비창업자와 업종전환 희망자에게 맞춤형 온·오프라인 창업교육을 무상 제공하고 창업자금·점포·보육실을 연계합니다.",
+    target: "장애인(국가유공 상이자 포함) 예비창업자 및 업종전환 희망자.",
+    support: "창업기초·역량강화·재기·협동조합·시각장애인 특화 온라인·오프라인 교육 무상 제공 및 수료자 대상 창업사업화 자금(최대 2,000만 원)·점포·보육실 연계.",
+    limit: "창업교육 무상 + 사업화자금 최대 2,000만 원",
+    apply: "창업넷(https://start.debc.or.kr) 회원가입 후 온라인 교육 신청 및 수강.",
+    contact: "장애인기업종합지원센터(☎02-2181-6500, www.debc.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 88쪽 (78번)",
+    age: ["adult", "senior"], type: ["all", "sensory"], income: ["all"]
+  },
+  {
+    id: 79, cat: "고용", tag: "점포 보증금",
+    name: "장애인 창업점포 지원사업",
+    summary: "창업교육을 이수한 장애인 예비·초기창업자에게 점포 임차보증금을 최대 1억 3천만 원 한도 내에서 최장 5년간 지원합니다.",
+    target: "장애인기업종합지원센터 창업교육을 이수한 장애인(국가유공 상이자 포함) 예비창업자, 재창업자, 3년 미만 초기창업자.",
+    support: "서비스업, 도소매·유통업, 음식업 등 입지 중심형 업종 창업점포 임차보증금 최대 1억 3천만 원 한도 내 최장 5년간 지원(월세·인테리어 본인부담).",
+    limit: "임차보증금 최대 1억 3천만 원 (5년)",
+    apply: "장애인기업종합지원센터 공고에 따라 신청·접수 → 서류·면접심사 → 점포 감정평가 후 계약.",
+    contact: "장애인기업종합지원센터(☎02-2181-6500, www.debc.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 89쪽 (79번)",
+    age: ["adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 80, cat: "고용", tag: "단계별 취업지원",
+    name: "장애인 취업성공패키지",
+    summary: "구직장애인에게 상담·취업계획(1단계), 역량강화·훈련·구직촉진수당(2단계), 취업성공수당(3단계)까지 통합 취업지원 서비스를 제공합니다.",
+    target: "만 18세 이상 구직장애인(중위소득 60% 이하 저소득층 포함, 69세 초과는 상담·평가 후 참여).",
+    support: "1단계 참여수당 15만 원 / 2단계 훈련수당 월 최대 28만 4,000원(지원고용 일 3.5만 원)·커리어플러스 수당·저소득층 구직촉진수당 최대 360만 원 / 3단계 취업성공수당 최대 150만 원(3·6·12개월 근속).",
+    limit: "참여수당 15만 원 · 취업성공수당 최대 150만 원",
+    apply: "한국장애인고용공단 지역본부(지사) 및 직업능력개발원 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 90쪽 (80번)",
+    age: ["adult", "senior"], type: ["all"], income: ["all", "basic"]
+  },
+  {
+    id: 81, cat: "고용", tag: "사업주 지원",
+    name: "장애인 표준사업장 설립 지원",
+    summary: "장애인 다수고용 표준사업장을 설립·운영하려는 사업주에게 작업·편의시설 및 통근차량 구입 등 실제 투자액의 최대 75%를 지원합니다.",
+    target: "장애인표준사업장을 설립·운영하고자 하는 사업주(장애인직업재활시설 제외).",
+    support: "작업시설·부대시설·편의시설·장애인 출퇴근용 승합차 구입 등 실제 투자액의 최대 75% 무상지원(10억 원 이내, 신규고용 1인당 4,000만 원 / 기존 한도 소진 사업장 추가 고용 시 5억 원 이내 추가 지원).",
+    limit: "투자액의 최대 75% (10억 원 이내)",
+    apply: "한국장애인고용공단 관할 지역본부(지사)로 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 91쪽 (81번)",
+    age: ["adult"], type: ["employer"], income: ["all"]
+  },
+  {
+    id: 82, cat: "고용", tag: "사업주 융자·지원",
+    name: "장애인고용 시설장비 융자·무상지원",
+    summary: "장애인 고용에 필요한 작업·편의시설 설치·구입 비용을 저금리(이차보전 최대 5%) 융자하고 통근용 승합차 구입비를 무상 지원합니다.",
+    target: "장애인을 고용하여 사업을 운영하고 있거나 운영하고자 하는 사업주.",
+    support: "시설·장비 융자 사업주당 15억 원 한도(이차보전율 최대 5%, 2년 거치 3년 균등상환) 및 일정 요건 충족 사업주 통근용 승합자동차 2천만~4천만 원 이내 무상지원.",
+    limit: "융자 15억 원 한도 · 승합차 2~4천만 원",
+    apply: "한국장애인고용공단 지역본부(지사)에 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 92쪽 (82번)",
+    age: ["adult"], type: ["employer"], income: ["all"]
+  },
+  {
+    id: 83, cat: "고용", tag: "창업공간 지원",
+    name: "장애인기업 창업보육실 운영",
+    summary: "장애인 예비창업자 및 7년 미만 초기 장애인기업에 편의시설과 사무기기를 완비한 저렴한 비즈니스 공간을 제공합니다.",
+    target: "장애인 예비창업자 및 창업 7년 미만 장애인기업(일부 업종 제외).",
+    support: "전국 16개 지역센터 123개 창업보육실 입주 지원(보증금 10만 원/평, 관리비 1만 원/평/월, 최장 7년 입주, 사무기기·장애인 편의시설 완비).",
+    limit: "보증금 10만 원/평·최장 7년 입주",
+    apply: "입주신청서·사업계획서 제출 → 서류·면접심사 후 입주계약 체결.",
+    contact: "장애인기업종합지원센터(☎02-2181-6571, www.debc.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 93쪽 (83번)",
+    age: ["adult", "senior"], type: ["all"], income: ["all"]
+  },
+  {
+    id: 84, cat: "고용", tag: "판로·마케팅",
+    name: "장애인생산품 판매시설",
+    summary: "장애인직업재활시설·생산시설과 재가장애인이 만든 생산품의 유통대행, 홍보, 판로 개척 및 공공기관·일반국민 판매를 지원합니다.",
+    target: "장애인직업재활시설·중증장애인생산품 생산시설, 장애인복지시설·단체, 재가장애인, 구매 희망 일반국민.",
+    support: "생산품·서비스 유통대행, 상담·관리, 홍보·마케팅 지원 및 공공기관·일반국민 대상 판매 연계.",
+    limit: "유통·홍보·판매 연계 지원",
+    apply: "장애인생산품 판매시설 누리집, 유선 또는 방문 신청.",
+    contact: "각 시·도 장애인생산품 판매시설",
+    source: "2026 장애인 복지서비스 안내서 94쪽 (84번)",
+    age: ["adult"], type: ["all", "employer"], income: ["all"]
+  },
+  {
+    id: 85, cat: "고용", tag: "현장훈련·수당",
+    name: "중증장애인 지원고용(훈련수당)",
+    summary: "중증장애인이 사업체 현장에서 직무지도원의 도움을 받아 직무를 익히고 취업할 수 있도록 현장훈련과 훈련수당을 지원합니다.",
+    target: "한국장애인고용공단에 구직등록한 만 15세 이상 중증장애인 또는 중점고용지원 대상 장애인.",
+    support: "3~7주(필요시 최대 6개월) 사업체 현장훈련 및 직무지도원 배치, 훈련수당 1일 3만 5,000원, 숙박비 1박 1만 원, 단체상해보험 가입 지원.",
+    limit: "훈련수당 1일 3만 5,000원 + 숙박비",
+    apply: "한국장애인고용공단 지역본부(지사)로 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 95쪽 (85번)",
+    age: ["child", "adult"], type: ["severe", "dev"], income: ["all"]
+  },
+  {
+    id: 86, cat: "고용", tag: "직업재활",
+    name: "중증장애인 직업재활 지원",
+    summary: "15세 이상 등록장애인 및 특수교육대상자에게 직업상담·평가부터 직업적응훈련, 취업알선, 취업 후 적응지도까지 원스톱 지원합니다.",
+    target: "만 15세 이상 등록장애인 및 특수교육대상자.",
+    support: "직업지도(상담·재활계획), 직업평가(심리·작업표본·신체능력평가), 직업적응훈련, 현장중심 직업훈련, 취업알선 및 취업 후 적응지도 제공.",
+    limit: "직업평가·훈련·취업알선 제공",
+    apply: "중증장애인 직업재활 지원 수행기관에 방문 또는 전화 신청.",
+    contact: "한국장애인개발원(☎02-3433-0600)",
+    source: "2026 장애인 복지서비스 안내서 96쪽 (86번)",
+    age: ["child", "adult"], type: ["all", "severe", "dev"], income: ["all"]
+  },
+  {
+    id: 87, cat: "고용", tag: "우선구매 제도",
+    name: "중증장애인생산품 우선구매",
+    summary: "공공기관이 연간 총구매액의 1.1% 이상을 보건복지부 지정 중증장애인생산품 생산시설의 제품·서비스로 우선구매하도록 지원합니다.",
+    target: "중증장애인생산품 생산시설(지정 희망 사업주 포함).",
+    support: "공공기관 총구매액 중 1.1% 이상 우선구매 혜택, 중증장애인생산품 판매 지원, 신규품목 발굴 및 판로 개척.",
+    limit: "공공기관 총구매액 1.1% 이상 우선구매",
+    apply: "사업주가 생산시설 지정 신청 → 보건복지부·한국장애인개발원 심사 및 지정 통보.",
+    contact: "한국장애인개발원(☎02-3433-0600) / 꿈드래(www.goods.go.kr) / 보건복지상담센터(☎129)",
+    source: "2026 장애인 복지서비스 안내서 97쪽 (87번)",
+    age: ["adult"], type: ["employer"], income: ["all"]
+  },
+  {
+    id: 88, cat: "고용", tag: "증명서 발급",
+    name: "중증장애인확인서 발급",
+    summary: "장애인 취업 및 고용서비스 이용을 위해 「장애인고용촉진 및 직업재활법」상 중증장애인 확인이 필요한 경우 확인서를 발급합니다.",
+    target: "등록장애인(「장애인고용촉진 및 직업재활법」상 중증장애인 확인 필요자).",
+    support: "중증장애인 확인서 발급(각종 고용장려금·근로지원인·보조공학기기 등 고용서비스 증빙 활용).",
+    limit: "중증장애인 확인서 발급",
+    apply: "한국장애인고용공단 소속기관·읍면동 주민센터 방문 또는 정부24(www.gov.kr), 장애인직업능력평가포털(hub.kead.or.kr/ve) 온라인 발급.",
+    contact: "한국장애인고용공단(☎1588-1519) / 읍·면·동 주민센터",
+    source: "2026 장애인 복지서비스 안내서 98쪽 (88번)",
+    age: ["child", "adult", "senior"], type: ["severe"], income: ["all"]
+  },
+  {
+    id: 89, cat: "고용", tag: "교통비 실비지원",
+    name: "중증장애인 근로자 출·퇴근비용 지원",
+    summary: "최저임금적용제외인가자 또는 저소득 중증장애인 근로자의 안정적인 직장생활을 위해 출·퇴근 교통비 실비를 지원합니다.",
+    target: "최저임금적용제외인가자, 국민기초생활수급자 또는 차상위계층인 중증장애인 근로자.",
+    support: "출·퇴근 시 소요되는 교통비 실비 지원(월 7만 원 한도, 전용카드 발급·등록 후 정산 지급).",
+    limit: "월 7만 원 한도 (교통비 실비)",
+    apply: "근무지 관할 한국장애인고용공단 지역본부(지사)로 신청.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 99쪽 (89번)",
+    age: ["adult", "senior"], type: ["severe"], income: ["basic", "all"]
+  },
+  {
+    id: 90, cat: "고용", tag: "사업주 장려금",
+    name: "장애인고용개선장려금",
+    summary: "상시근로자 50인 이상 100인 미만 고용의무 미이행 사업주가 중증장애인 고용을 늘린 경우 최대 1년간 장려금을 지원합니다.",
+    target: "중증장애인 고용을 늘린 상시근로자 수 50인 이상 100인 미만 고용의무 미이행 사업주.",
+    support: "중증장애인 근로자 고용이 증가한 월부터 증가한 인원에 대하여 최대 1년간 장려금 지급.",
+    limit: "증가 인원 최대 1년간 장려금 지급",
+    apply: "한국장애인고용공단 지역본부(지사)에 신청서 및 구비서류 제출.",
+    contact: "한국장애인고용공단(☎1588-1519, www.kead.or.kr)",
+    source: "2026 장애인 복지서비스 안내서 100쪽 (90번)",
+    age: ["adult"], type: ["employer"], income: ["all"]
+  }
+];
+
+// 상태 변수
+let activeCat = "전체";
+let activeAud = "all";   // 대상·조건 버튼 (all / child / adult / family / free)
+
+function matchesAudience(s, aud) {
+  if (aud === "all") return true;
+  if (aud === "child") return s.age.includes("child");
+  if (aud === "adult") return s.age.includes("adult") || s.age.includes("senior");
+  if (aud === "free") return s.income.includes("all");
+  if (aud === "family") {
+    return /부모|가족|양육|보호자|출산|임신|입양/.test(`${s.name} ${s.tag} ${s.summary} ${s.target}`);
+  }
+  return true;
+}
+let searchQuery = "";
+let fontScale = 100; // 퍼센트 (85% ~ 135%)
+let customFilterActive = false;
+let wizardState = { age: "all", type: "all", income: "all", need: "all" };
+const savedFavs = new Set(JSON.parse(localStorage.getItem("welfare2026Favs") || "[]"));
+
+// DOM 요소
+const cardsEl = document.getElementById("cards");
+const searchInput = document.getElementById("search");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+const listTitleEl = document.getElementById("listTitle");
+const countEl = document.getElementById("count");
+const fontScaleLabel = document.getElementById("fontScaleLabel");
+const customBanner = document.getElementById("customBanner");
+const customBannerText = document.getElementById("customBannerText");
+const wizardModal = document.getElementById("wizardModal");
+const wizardPreviewCount = document.getElementById("wizardPreviewCount");
+const toastEl = document.getElementById("toast");
+
+// 유틸리티: HTML 이스케이프
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+const TYPE_LABEL = {
+  severe: "중증장애인", mild: "경증장애인", dev: "발달장애인",
+  phys: "지체·뇌병변·척수장애인", sensory: "시각·청각·언어장애인",
+  female: "여성장애인", employer: "장애인 고용 사업주"
+};
+const INCOME_LABEL = {
+  basic: "기초생활수급자·차상위·의료급여",
+  mid: "기준 중위소득 70~180% 이하"
+};
+
+// limit이 없을 때: 첫 문장·괄호 앞까지만 잘라 최대 36자로 표시
+function shortSupport(text) {
+  let t = String(text).split(/[(（.]/)[0].trim();
+  if (t.length > 36) t = t.slice(0, 36).trim() + "…";
+  return t;
+}
+
+// 실제이용: type 값에서 자동 생성 (서비스에 user 값이 있으면 그 값이 우선)
+function userText(s) {
+  const t = s.type.filter(v => v !== "all").map(v => TYPE_LABEL[v]);
+  return t.length ? t.join(", ") : "등록장애인 누구나";
+}
+
+// 소득·기타조건: income 값에서 자동 생성 (서비스에 cond 값이 있으면 그 값이 우선)
+function incomeText(s) {
+  const t = s.income.filter(v => v !== "all").map(v => INCOME_LABEL[v]);
+  if (!t.length) return "소득 무관";
+  return s.income.includes("all") ? `소득 무관 (${t.join(", ")} 우대·차등)` : t.join(" / ");
+}
+
+// 전화번호(☎ 뒤 번호)는 tel: 링크, 홈페이지 주소는 새 창 링크로 변환 (esc 처리 후 사용)
+function linkify(text) {
+  const safe = esc(text);
+  const re = /(☎\s*)(\d[\d-]*)|(?<![@\w.])((?:https?:\/\/)?(?:[가-힣a-z0-9-]+\.)+(?:go\.kr|or\.kr|co\.kr|kr|net|com)(?:\/[a-z0-9\-._~\/?=%#]*)?)/gi;
+  return safe.replace(re, (m, icon, tel, url) => {
+    if (tel) {
+      return `${icon}<a class="auto-link" href="tel:${tel.replace(/-/g, "")}">${tel}</a>`;
+    }
+    const href = /^https?:\/\//i.test(url) ? url : "https://" + url;
+    return `<a class="auto-link" href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+  });
+}
+
+// 토스트 안내 메시지 (alert 대신 사용)
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 2200);
+}
+
+// 1. 글자 크게 / 작게 기능 (상단 유틸리티 바)
+function updateFontScale(newScale) {
+  fontScale = Math.max(85, Math.min(135, newScale));
+  document.documentElement.style.fontSize = (16 * (fontScale / 100)) + "px";
+  fontScaleLabel.textContent = fontScale + "%";
+  try {
+    localStorage.setItem("welfare2026FontScale", String(fontScale));
+  } catch (e) {}
+  showToast(`글자 크기가 ${fontScale}%로 조정되었습니다.`);
+}
+
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  updateFontScale(fontScale + 10);
+});
+
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  updateFontScale(fontScale - 10);
+});
+
+// 저장된 글자 크기 복원
+try {
+  const savedScale = parseInt(localStorage.getItem("welfare2026FontScale"), 10);
+  if (savedScale >= 85 && savedScale <= 135) {
+    fontScale = savedScale;
+    document.documentElement.style.fontSize = (16 * (fontScale / 100)) + "px";
+    fontScaleLabel.textContent = fontScale + "%";
+  }
+} catch (e) {}
+
+// 2. 맞춤서비스 필터 로직
+function matchesWizard(service, state) {
+  // 연령 체크
+  if (state.age !== "all") {
+    if (!service.age.includes(state.age)) return false;
+  }
+  // 장애유형/대상 체크
+  if (state.type !== "all") {
+    if (state.type === "severe") {
+      if (!service.type.includes("severe") && !service.type.includes("all")) return false;
+    } else if (state.type === "mild") {
+      if (!service.type.includes("mild") && !service.type.includes("all")) return false;
+    } else {
+      if (!service.type.includes(state.type) && !service.type.includes("all")) return false;
+    }
+  }
+  // 소득기준 체크
+  if (state.income !== "all") {
+    if (!service.income.includes(state.income) && !service.income.includes("all")) return false;
+  }
+  // 필요 분야 체크
+  if (state.need !== "all") {
+    if (state.need === "employer") {
+      if (!service.type.includes("employer")) return false;
+    } else {
+      if (service.cat !== state.need) return false;
+    }
+  }
+  return true;
+}
+
+function getMatchReason(service, state) {
+  const reasons = [];
+  const ageMap = { child: "18세 미만 아동·청소년", adult: "성인(18~64세)", senior: "어르신(65세 이상)" };
+  const typeMap = {
+    severe: "심한 장애(중증)", mild: "심하지 않은 장애(경증)", dev: "발달장애",
+    phys: "지체·뇌병변·척수", sensory: "시각·청각·언어", female: "여성장애인"
+  };
+  const incMap = { basic: "기초수급·차상위 해당", mid: "기준 중위소득 해당" };
+
+  if (state.age !== "all" && service.age.includes(state.age)) reasons.push(ageMap[state.age]);
+  if (state.type !== "all" && service.type.includes(state.type)) reasons.push(typeMap[state.type] + " 특화");
+  if (state.income !== "all" && service.income.includes(state.income)) reasons.push(incMap[state.income]);
+  if (state.need !== "all") reasons.push(state.need === "employer" ? "사업주·시설 지원" : service.cat + " 분야");
+
+  return reasons.length ? "맞춤 포인트: " + reasons.join(" · ") : "전체 등록장애인 대상 공통 지원";
+}
+
+function updateWizardPreview() {
+  const matched = services.filter(s => matchesWizard(s, wizardState));
+  wizardPreviewCount.textContent = `조건에 맞는 복지서비스: ${matched.length}개`;
+}
+
+// 모달 열기/닫기
+function openWizard() {
+  updateWizardPreview();
+  wizardModal.classList.add("open");
+}
+
+function closeWizard() {
+  wizardModal.classList.remove("open");
+}
+
+document.getElementById("openWizardBtn").addEventListener("click", openWizard);
+document.getElementById("openWizardBtn2").addEventListener("click", openWizard);
+
+// 모바일: 글자 크기 팝업 열기/닫기
+const fontToggleBtn = document.getElementById("fontToggleBtn");
+const fontGroupEl = document.getElementById("fontGroup");
+fontToggleBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  const open = fontGroupEl.classList.toggle("open");
+  fontToggleBtn.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", e => {
+  if (!fontGroupEl.contains(e.target)) {
+    fontGroupEl.classList.remove("open");
+    fontToggleBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+// 모바일: 검색창 안내문을 짧게 (잘리지 않도록)
+if (window.matchMedia("(max-width: 700px)").matches) {
+  searchInput.placeholder = "서비스명·키워드 검색 (예: 연금)";
+}
+
+document.getElementById("editWizardBtn").addEventListener("click", openWizard);
+document.getElementById("closeWizardBtn").addEventListener("click", closeWizard);
+wizardModal.addEventListener("click", e => {
+  if (e.target === wizardModal) closeWizard();
+});
+
+// 모달 칩 선택 이벤트
+document.querySelectorAll(".chip-group").forEach(group => {
+  const key = group.dataset.q;
+  group.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      group.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      wizardState[key] = chip.dataset.val;
+      updateWizardPreview();
+    });
+  });
+});
+
+// 선택 초기화
+document.getElementById("wizardClearChoiceBtn").addEventListener("click", () => {
+  wizardState = { age: "all", type: "all", income: "all", need: "all" };
+  document.querySelectorAll(".chip-group").forEach(group => {
+    group.querySelectorAll(".chip").forEach(c => {
+      c.classList.toggle("selected", c.dataset.val === "all");
+    });
+  });
+  updateWizardPreview();
+});
+
+// 추천 서비스 보기 적용
+document.getElementById("applyWizardBtn").addEventListener("click", () => {
+  const isDefault = wizardState.age === "all" && wizardState.type === "all" && wizardState.income === "all" && wizardState.need === "all";
+  customFilterActive = !isDefault;
+  activeCat = "전체";
+  syncCategoryUI();
+
+  if (customFilterActive) {
+    const labels = [];
+    document.querySelectorAll(".chip.selected").forEach(c => {
+      if (c.dataset.val !== "all") labels.push(c.textContent.trim());
+    });
+    customBannerText.textContent = `✨ 맞춤 조건 적용 중: [ ${labels.join(" / ")} ]`;
+    customBanner.classList.add("show");
+  } else {
+    customBanner.classList.remove("show");
+  }
+
+  closeWizard();
+  render();
+  listTitleEl.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// 맞춤 필터 해제
+document.getElementById("resetWizardBtn").addEventListener("click", () => {
+  customFilterActive = false;
+  wizardState = { age: "all", type: "all", income: "all", need: "all" };
+  document.querySelectorAll(".chip-group").forEach(group => {
+    group.querySelectorAll(".chip").forEach(c => {
+      c.classList.toggle("selected", c.dataset.val === "all");
+    });
+  });
+  customBanner.classList.remove("show");
+  render();
+  showToast("전체 90개 복지서비스 목록으로 돌아왔습니다.");
+});
+
+// 3. 카테고리 및 검색 렌더링
+function syncCategoryUI() {
+  document.querySelectorAll(".tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.filter === activeCat);
+  });
+  document.querySelectorAll("#quickGrid button").forEach(b => {
+    b.classList.toggle("active", b.dataset.cat === activeCat);
+  });
+}
+
+function render() {
+  const q = searchQuery.trim().toLowerCase();
+  clearSearchBtn.classList.toggle("show", q.length > 0);
+
+  let filtered = services.filter(s => {
+    // 카테고리/즐겨찾기 필터
+    if (activeCat === "즐겨찾기") {
+      if (!savedFavs.has(s.id)) return false;
+    } else if (activeCat !== "전체") {
+      if (s.cat !== activeCat) return false;
+    }
+
+    // 대상·조건 버튼 필터
+    if (!matchesAudience(s, activeAud)) return false;
+
+    // 맞춤서비스 필터
+    if (customFilterActive && !matchesWizard(s, wizardState)) {
+      return false;
+    }
+
+    // 키워드 검색
+    if (q) {
+      const hay = `${String(s.id).padStart(2, "0")} ${s.name} ${s.cat} ${s.tag} ${s.summary} ${s.target} ${s.support} ${s.apply} ${s.contact}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+
+    return true;
+  });
+
+  // 제목 및 건수 표시
+  if (activeCat === "즐겨찾기") {
+    listTitleEl.textContent = "★ 내 즐겨찾기 복지서비스";
+  } else if (customFilterActive) {
+    listTitleEl.textContent = activeCat === "전체" ? "✨ 나에게 맞는 추천 복지서비스" : `✨ 맞춤 추천 · ${activeCat}`;
+  } else {
+    listTitleEl.textContent = activeCat === "전체" ? "전체 복지서비스 목록" : `${activeCat} 분야 복지서비스`;
+  }
+  countEl.textContent = `총 ${filtered.length}개 서비스`;
+
+  if (!filtered.length) {
+    cardsEl.innerHTML = `
+      <div class="empty">
+        조건에 일치하는 복지서비스가 없습니다.<br>
+        검색어를 지우거나 다른 분야·맞춤 조건을 선택해 보세요.
+      </div>`;
+    return;
+  }
+
+  cardsEl.innerHTML = filtered.map(s => {
+    const isFav = savedFavs.has(s.id);
+    const matchBadge = customFilterActive ? `<div class="match-tag">✔ ${esc(getMatchReason(s, wizardState))}</div>` : "";
+    return `
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill">${esc(s.cat)} · ${esc(s.tag)}</span>
+          </div>
+          ${matchBadge}
+          <h3>${esc(s.name)}</h3>
+
+          <div class="key-box">
+            <div class="key-label">지원내용·한도</div>
+            <div class="key-value">${esc(s.limit || shortSupport(s.support))}</div>
+          </div>
+
+          <dl class="info-list">
+            <div class="info-row"><dt>실제이용</dt><dd>${esc(s.user || userText(s))}</dd></div>
+            <div class="info-row"><dt>연령·대상</dt><dd>${esc(s.target)}</dd></div>
+            <div class="info-row"><dt>소득·기타조건</dt><dd>${esc(s.cond || incomeText(s))}</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="actions">
+            <button type="button" class="btn primary" onclick="openDetail(${s.id})">상세정보 보기</button>
+            <button type="button" class="btn secondary ${isFav ? "saved" : ""}" onclick="toggleFav(${s.id})">${isFav ? "★ 저장됨" : "☆ 저장"}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+const detailModal = document.getElementById("detailModal");
+const detailBody = document.getElementById("detailBody");
+
+function openDetail(id) {
+  const s = services.find(x => x.id === id);
+  if (!s) return;
+  detailBody.innerHTML = `
+    <h3>${esc(s.name)}</h3>
+    <div class="detail-item"><b>지원 대상</b><br>${esc(s.target)}</div>
+    <div class="detail-item"><b>지원 내용</b><br>${esc(s.support)}</div>
+    <div class="detail-item"><b>신청 방법</b><br>${linkify(s.apply)}</div>
+    <div class="detail-item"><b>문의처</b><br>${linkify(s.contact)}</div>
+    <div class="detail-source">📖 출처: ${esc(s.source)}</div>
+  `;
+  detailModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetail() {
+  detailModal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("detailClose").addEventListener("click", closeDetail);
+detailModal.addEventListener("click", e => {
+  if (e.target === detailModal) closeDetail();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeDetail();
+});
+
+function toggleFav(id) {
+  if (savedFavs.has(id)) {
+    savedFavs.delete(id);
+    showToast("즐겨찾기에서 해제되었습니다.");
+  } else {
+    savedFavs.add(id);
+    showToast("즐겨찾기에 저장되었습니다.");
+  }
+  try {
+    localStorage.setItem("welfare2026Favs", JSON.stringify([...savedFavs]));
+  } catch (e) {}
+  render();
+}
+
+// 검색 입력 및 지우기
+searchInput.addEventListener("input", e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+clearSearchBtn.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  searchInput.focus();
+  render();
+});
+
+// 탭 및 퀵 그리드 클릭
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    activeCat = tab.dataset.filter;
+    syncCategoryUI();
+    render();
+  });
+});
+
+document.querySelectorAll("#targetRow .target-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeAud = btn.dataset.aud;
+    document.querySelectorAll("#targetRow .target-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.aud === activeAud);
+    });
+    render();
+  });
+});
+
+document.querySelectorAll("#quickGrid button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    syncCategoryUI();
+    render();
+  });
+});
+
+// 초기 렌더링 실행
+render();
+</script>
+</body>
+</html>
